@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest:manifest xmlns:manifest="http://openoffice.org/2001/manifest">
+    <manifest:file-entry manifest:full-path="/" 
+                         manifest:media-type="application/vnd.sun.star.extension"/>
+    <manifest:file-entry manifest:media-type="application/vnd.sun.star.uno-typelibrary;type=RDB"
+                         manifest:full-path="XJpFuncs.rdb"/>
+    <manifest:file-entry manifest:full-path="python/JpFuncs.py"
+                         manifest:media-type="application/vnd.sun.star.uno-component;type=Python"/>
+    <manifest:file-entry manifest:full-path="CalcAddIn.xcu"
+                         manifest:media-type="application/vnd.sun.star.configuration-data"/>
+    <manifest:file-entry manifest:full-path="description.xml"
+                         manifest:media-type="text/xml"/>
+</manifest:manifest>

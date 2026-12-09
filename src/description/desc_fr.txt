@@ -1,0 +1,1 @@
+L’extension JpFuncs ajoute plusieurs fonctions avancées dans OpenOffice et LibreOffice Calc.

@@ -1,0 +1,1727 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry"
+                    oor:name="CalcAddIns"
+                    oor:package="org.openoffice.Office">
+
+  <node oor:name="AddInInfo">
+    <node oor:name="com.jurassic.pork.XJpFuncs" oor:op="replace">
+      <node oor:name="AddInFunctions">
+        <node oor:name="JPSEQUENCE" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPSEQUENCE</value>
+            <value xml:lang="fr">JPSEQUENCE</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Generate a numeric sequence matrix</value>
+            <value xml:lang="fr">Génère une matrice de nombres séquentiels</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="rows" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Rows</value>
+                <value xml:lang="fr">Lignes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Number of rows</value>
+                <value xml:lang="fr">Nombre de lignes</value>
+              </prop>
+            </node>
+            <node oor:name="cols" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Columns</value>
+                <value xml:lang="fr">Colonnes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Number of columns</value>
+                <value xml:lang="fr">Nombre de colonnes</value>
+              </prop>
+            </node>
+            <node oor:name="start" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Start</value>
+                <value xml:lang="fr">Début</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">First value of the sequence</value>
+                <value xml:lang="fr">Première valeur de la séquence</value>
+              </prop>
+            </node>
+            <node oor:name="step" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Step</value>
+                <value xml:lang="fr">Pas</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Increment of the sequence</value>
+                <value xml:lang="fr">Incrément de la séquence</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPUNIQUE" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPUNIQUE</value>
+            <value xml:lang="fr">JPUNIQUE</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Return unique values from an array</value>
+            <value xml:lang="fr">Renvoie les valeurs uniques d’une matrice</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="rangeAddr" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Source array</value>
+                <value xml:lang="fr">Matrice source</value>
+              </prop>
+            </node>
+            <node oor:name="byCol" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">By column</value>
+                <value xml:lang="fr">Par colonne</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Compare columns instead of rows</value>
+                <value xml:lang="fr">Compare les colonnes au lieu des lignes</value>
+              </prop>
+            </node>
+            <node oor:name="exactlyOnce" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Exactly once</value>
+                <value xml:lang="fr">Une seule occurrence</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Return only values occurring exactly once</value>
+                <value xml:lang="fr">Ne renvoie que les valeurs présentes une seule fois</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPTEXTSPLIT" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPTEXTSPLIT</value>
+            <value xml:lang="fr">JPTEXTSPLIT</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Split text into rows and columns</value>
+            <value xml:lang="fr">Scinde un texte en lignes et colonnes</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="textvalue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Text</value>
+                <value xml:lang="fr">Texte</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Text to split</value>
+                <value xml:lang="fr">Texte à scinder</value>
+              </prop>
+            </node>
+            <node oor:name="colDelim" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Column delimiter</value>
+                <value xml:lang="fr">Séparateur de colonnes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Delimiter used to create columns</value>
+                <value xml:lang="fr">Séparateur utilisé pour créer les colonnes</value>
+              </prop>
+            </node>
+            <node oor:name="rowDelim" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Row delimiter</value>
+                <value xml:lang="fr">Séparateur de lignes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Delimiter used to create rows</value>
+                <value xml:lang="fr">Séparateur utilisé pour créer les lignes</value>
+              </prop>
+            </node>
+            <node oor:name="ignoreEmpty" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Ignore empty</value>
+                <value xml:lang="fr">Ignorer les éléments vides</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Whether empty elements are ignored</value>
+                <value xml:lang="fr">Indique si les éléments vides sont ignorés</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPTEXTJOIN" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPTEXTJOIN</value>
+            <value xml:lang="fr">JPTEXTJOIN</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Join text values with a delimiter</value>
+            <value xml:lang="fr">Assemble des textes avec un séparateur</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="delimiter" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Delimiter</value>
+                <value xml:lang="fr">Séparateur</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Text inserted between values</value>
+                <value xml:lang="fr">Texte inséré entre les valeurs</value>
+              </prop>
+            </node>
+            <node oor:name="ignoreEmpty" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Ignore empty</value>
+                <value xml:lang="fr">Ignorer les éléments vides</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Whether empty values are ignored</value>
+                <value xml:lang="fr">Indique si les valeurs vides sont ignorées</value>
+              </prop>
+            </node>
+            <node oor:name="rangeAddr" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Values to join</value>
+                <value xml:lang="fr">Valeurs à assembler</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPPERMUTE" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPPERMUTE</value>
+            <value xml:lang="fr">JPPERMUTE</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Generate permutations or combinations</value>
+            <value xml:lang="fr">Génère des permutations ou combinaisons</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="rangeAddr" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Source values</value>
+                <value xml:lang="fr">Valeurs sources</value>
+              </prop>
+            </node>
+            <node oor:name="mode" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Mode</value>
+                <value xml:lang="fr">Mode</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Permutation or combination mode</value>
+                <value xml:lang="fr">Mode permutation ou combinaison</value>
+              </prop>
+            </node>
+            <node oor:name="size" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Selection size</value>
+                <value xml:lang="fr">Taille</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Number of elements in each result</value>
+                <value xml:lang="fr">Nombre d’éléments dans chaque résultat</value>
+              </prop>
+            </node>
+            <node oor:name="repeat" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Allow repetition</value>
+                <value xml:lang="fr">Autoriser les répétitions</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Whether values may be repeated</value>
+                <value xml:lang="fr">Indique si les valeurs peuvent être répétées</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPREGEXTEST" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPREGEXTEST</value>
+            <value xml:lang="fr">JPREGEXTEST</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Test whether text matches a regular expression</value>
+            <value xml:lang="fr">Vérifie si un texte correspond à une expression régulière</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="textvalue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Text</value>
+                <value xml:lang="fr">Texte</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Text to test</value>
+                <value xml:lang="fr">Texte à tester</value>
+              </prop>
+            </node>
+            <node oor:name="pattern" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Pattern</value>
+                <value xml:lang="fr">Motif</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Regular expression pattern</value>
+                <value xml:lang="fr">Motif d’expression régulière</value>
+              </prop>
+            </node>
+            <node oor:name="caseSensitive" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Case sensitive</value>
+                <value xml:lang="fr">Sensible à la casse</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Whether matching is case-sensitive</value>
+                <value xml:lang="fr">Indique si la recherche respecte la casse</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPREGEXEXTRACT" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPREGEXEXTRACT</value>
+            <value xml:lang="fr">JPREGEXEXTRACT</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Extract regular-expression matches</value>
+            <value xml:lang="fr">Extrait les correspondances d’une expression régulière</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="textvalue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Text</value>
+                <value xml:lang="fr">Texte</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Text to search</value>
+                <value xml:lang="fr">Texte dans lequel effectuer la recherche</value>
+              </prop>
+            </node>
+            <node oor:name="pattern" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Pattern</value>
+                <value xml:lang="fr">Motif</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Regular expression pattern</value>
+                <value xml:lang="fr">Motif d’expression régulière</value>
+              </prop>
+            </node>
+            <node oor:name="returnMode" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Return mode</value>
+                <value xml:lang="fr">Mode de résultat</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Select the extraction mode</value>
+                <value xml:lang="fr">Choisit le mode d’extraction</value>
+              </prop>
+            </node>
+            <node oor:name="occurrence" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Occurrence</value>
+                <value xml:lang="fr">Occurrence</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Occurrence number to return</value>
+                <value xml:lang="fr">Numéro de l’occurrence à renvoyer</value>
+              </prop>
+            </node>
+            <node oor:name="captureGroup" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Capture group</value>
+                <value xml:lang="fr">Groupe capturant</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Capture group number</value>
+                <value xml:lang="fr">Numéro du groupe capturant</value>
+              </prop>
+            </node>
+            <node oor:name="caseSensitive" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Case sensitive</value>
+                <value xml:lang="fr">Sensible à la casse</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Whether matching is case-sensitive</value>
+                <value xml:lang="fr">Indique si la recherche respecte la casse</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPREGEXREPLACE" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPREGEXREPLACE</value>
+            <value xml:lang="fr">JPREGEXREPLACE</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Replace regular-expression matches</value>
+            <value xml:lang="fr">Remplace les correspondances d’une expression régulière</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="textvalue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Text</value>
+                <value xml:lang="fr">Texte</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Text to modify</value>
+                <value xml:lang="fr">Texte à modifier</value>
+              </prop>
+            </node>
+            <node oor:name="pattern" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Pattern</value>
+                <value xml:lang="fr">Motif</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Regular expression pattern</value>
+                <value xml:lang="fr">Motif d’expression régulière</value>
+              </prop>
+            </node>
+            <node oor:name="replacement" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Replacement</value>
+                <value xml:lang="fr">Remplacement</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Replacement text</value>
+                <value xml:lang="fr">Texte de remplacement</value>
+              </prop>
+            </node>
+            <node oor:name="maxReplacements" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Maximum replacements</value>
+                <value xml:lang="fr">Remplacements maximum</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Maximum number of replacements; zero means all</value>
+                <value xml:lang="fr">Nombre maximal de remplacements ; zéro signifie tous</value>
+              </prop>
+            </node>
+            <node oor:name="caseSensitive" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Case sensitive</value>
+                <value xml:lang="fr">Sensible à la casse</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Whether matching is case-sensitive</value>
+                <value xml:lang="fr">Indique si la recherche respecte la casse</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPREGEXSPLIT" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPREGEXSPLIT</value>
+            <value xml:lang="fr">JPREGEXSPLIT</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Split text using a regular expression</value>
+            <value xml:lang="fr">Scinde un texte à l’aide d’une expression régulière</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="textvalue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Text</value>
+                <value xml:lang="fr">Texte</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Text to split</value>
+                <value xml:lang="fr">Texte à scinder</value>
+              </prop>
+            </node>
+            <node oor:name="pattern" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Pattern</value>
+                <value xml:lang="fr">Motif</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Regular expression delimiter</value>
+                <value xml:lang="fr">Séparateur sous forme d’expression régulière</value>
+              </prop>
+            </node>
+            <node oor:name="maxSplits" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Maximum splits</value>
+                <value xml:lang="fr">Scissions maximum</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Maximum number of splits; zero means unlimited</value>
+                <value xml:lang="fr">Nombre maximal de scissions ; zéro signifie sans limite</value>
+              </prop>
+            </node>
+            <node oor:name="caseSensitive" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Case sensitive</value>
+                <value xml:lang="fr">Sensible à la casse</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Whether matching is case-sensitive</value>
+                <value xml:lang="fr">Indique si la recherche respecte la casse</value>
+              </prop>
+            </node>
+            <node oor:name="ignoreEmpty" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Ignore empty</value>
+                <value xml:lang="fr">Ignorer les éléments vides</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Whether empty elements are ignored</value>
+                <value xml:lang="fr">Indique si les éléments vides sont ignorés</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPREGEXFIND" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPREGEXFIND</value>
+            <value xml:lang="fr">JPREGEXFIND</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Find a regular-expression match position</value>
+            <value xml:lang="fr">Renvoie la position d’une correspondance regex</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="textvalue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Text</value>
+                <value xml:lang="fr">Texte</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Text to search</value>
+                <value xml:lang="fr">Texte dans lequel effectuer la recherche</value>
+              </prop>
+            </node>
+            <node oor:name="pattern" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Pattern</value>
+                <value xml:lang="fr">Motif</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Regular expression pattern</value>
+                <value xml:lang="fr">Motif d’expression régulière</value>
+              </prop>
+            </node>
+            <node oor:name="occurrence" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Occurrence</value>
+                <value xml:lang="fr">Occurrence</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Occurrence number to find</value>
+                <value xml:lang="fr">Numéro de l’occurrence à rechercher</value>
+              </prop>
+            </node>
+            <node oor:name="caseSensitive" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Case sensitive</value>
+                <value xml:lang="fr">Sensible à la casse</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Whether matching is case-sensitive</value>
+                <value xml:lang="fr">Indique si la recherche respecte la casse</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPTRANSPOSE" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPTRANSPOSE</value>
+            <value xml:lang="fr">JPTRANSPOSE</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Transpose an array</value>
+            <value xml:lang="fr">Transpose une matrice</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array to transpose</value>
+                <value xml:lang="fr">Matrice à transposer</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPFILTER" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPFILTER</value>
+            <value xml:lang="fr">JPFILTER</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Filter an array using an include array</value>
+            <value xml:lang="fr">Filtre une matrice selon une matrice de critères</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array to filter</value>
+                <value xml:lang="fr">Matrice à filtrer</value>
+              </prop>
+            </node>
+            <node oor:name="include" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Include</value>
+                <value xml:lang="fr">Inclure</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Boolean values indicating which rows to keep</value>
+                <value xml:lang="fr">Valeurs booléennes indiquant les lignes à conserver</value>
+              </prop>
+            </node>
+            <node oor:name="ifEmpty" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">If empty</value>
+                <value xml:lang="fr">Si vide</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Value returned when no rows match</value>
+                <value xml:lang="fr">Valeur renvoyée si aucune ligne ne correspond</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPSORT" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPSORT</value>
+            <value xml:lang="fr">JPSORT</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Sort an array by a row or column</value>
+            <value xml:lang="fr">Trie une matrice selon une ligne ou une colonne</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array to sort</value>
+                <value xml:lang="fr">Matrice à trier</value>
+              </prop>
+            </node>
+            <node oor:name="sortIndex" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Sort index</value>
+                <value xml:lang="fr">Indice de tri</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Row or column used for sorting</value>
+                <value xml:lang="fr">Ligne ou colonne utilisée pour le tri</value>
+              </prop>
+            </node>
+            <node oor:name="sortOrder" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Sort order</value>
+                <value xml:lang="fr">Ordre de tri</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Ascending or descending order</value>
+                <value xml:lang="fr">Ordre croissant ou décroissant</value>
+              </prop>
+            </node>
+            <node oor:name="byCol" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Sort by column</value>
+                <value xml:lang="fr">Trier par colonne</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Sort columns instead of rows</value>
+                <value xml:lang="fr">Trie les colonnes au lieu des lignes</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPSORTBY" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPSORTBY</value>
+            <value xml:lang="fr">JPSORTBY</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Sort an array by another array</value>
+            <value xml:lang="fr">Trie une matrice selon une autre matrice</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array to sort</value>
+                <value xml:lang="fr">Matrice à trier</value>
+              </prop>
+            </node>
+            <node oor:name="byArray" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Sort by array</value>
+                <value xml:lang="fr">Matrice de tri</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Values used as sort keys</value>
+                <value xml:lang="fr">Valeurs utilisées comme clés de tri</value>
+              </prop>
+            </node>
+            <node oor:name="sortOrder" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Sort order</value>
+                <value xml:lang="fr">Ordre de tri</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Ascending or descending order</value>
+                <value xml:lang="fr">Ordre croissant ou décroissant</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPVSTACK" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPVSTACK</value>
+            <value xml:lang="fr">JPVSTACK</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Stack arrays vertically</value>
+            <value xml:lang="fr">Empile des matrices verticalement</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="arrays" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Arrays</value>
+                <value xml:lang="fr">Matrices</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Arrays to stack vertically</value>
+                <value xml:lang="fr">Matrices à empiler verticalement</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPHSTACK" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPHSTACK</value>
+            <value xml:lang="fr">JPHSTACK</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Stack arrays horizontally</value>
+            <value xml:lang="fr">Empile des matrices horizontalement</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="arrays" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Arrays</value>
+                <value xml:lang="fr">Matrices</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Arrays to stack horizontally</value>
+                <value xml:lang="fr">Matrices à empiler horizontalement</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPEXPAND" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPEXPAND</value>
+            <value xml:lang="fr">JPEXPAND</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Expand an array to the requested dimensions</value>
+            <value xml:lang="fr">Agrandit une matrice aux dimensions demandées</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array to expand</value>
+                <value xml:lang="fr">Matrice à agrandir</value>
+              </prop>
+            </node>
+            <node oor:name="rows" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Rows</value>
+                <value xml:lang="fr">Lignes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Target minimum number of rows</value>
+                <value xml:lang="fr">Nombre minimal de lignes souhaité</value>
+              </prop>
+            </node>
+            <node oor:name="cols" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Columns</value>
+                <value xml:lang="fr">Colonnes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Target minimum number of columns</value>
+                <value xml:lang="fr">Nombre minimal de colonnes souhaité</value>
+              </prop>
+            </node>
+            <node oor:name="padWith" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Padding value</value>
+                <value xml:lang="fr">Valeur de remplissage</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Value used for added cells</value>
+                <value xml:lang="fr">Valeur utilisée pour les cellules ajoutées</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPTAKE" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPTAKE</value>
+            <value xml:lang="fr">JPTAKE</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Take rows or columns from an array</value>
+            <value xml:lang="fr">Extrait des lignes ou colonnes d’une matrice</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Source array</value>
+                <value xml:lang="fr">Matrice source</value>
+              </prop>
+            </node>
+            <node oor:name="rows" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Rows</value>
+                <value xml:lang="fr">Lignes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Number of rows to take; negative values take from the end</value>
+                <value xml:lang="fr">Nombre de lignes à extraire ; une valeur négative extrait depuis la fin</value>
+              </prop>
+            </node>
+            <node oor:name="cols" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Columns</value>
+                <value xml:lang="fr">Colonnes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Number of columns to take; negative values take from the end</value>
+                <value xml:lang="fr">Nombre de colonnes à extraire ; une valeur négative extrait depuis la fin</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPDROP" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPDROP</value>
+            <value xml:lang="fr">JPDROP</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Drop rows or columns from an array</value>
+            <value xml:lang="fr">Supprime des lignes ou colonnes d’une matrice</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Source array</value>
+                <value xml:lang="fr">Matrice source</value>
+              </prop>
+            </node>
+            <node oor:name="rows" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Rows</value>
+                <value xml:lang="fr">Lignes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Number of rows to drop; negative values drop from the end</value>
+                <value xml:lang="fr">Nombre de lignes à supprimer ; une valeur négative supprime depuis la fin</value>
+              </prop>
+            </node>
+            <node oor:name="cols" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Columns</value>
+                <value xml:lang="fr">Colonnes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Number of columns to drop; negative values drop from the end</value>
+                <value xml:lang="fr">Nombre de colonnes à supprimer ; une valeur négative supprime depuis la fin</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPCOLS" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPCOLS</value>
+            <value xml:lang="fr">JPCOLS</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Select columns from an array</value>
+            <value xml:lang="fr">Sélectionne des colonnes d’une matrice</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Source array</value>
+                <value xml:lang="fr">Matrice source</value>
+              </prop>
+            </node>
+            <node oor:name="colNumbers" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Column numbers</value>
+                <value xml:lang="fr">Numéros de colonnes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">1-based column numbers to select</value>
+                <value xml:lang="fr">Numéros des colonnes à sélectionner, à partir de 1</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPROWS" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPROWS</value>
+            <value xml:lang="fr">JPROWS</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Select rows from an array</value>
+            <value xml:lang="fr">Sélectionne des lignes d’une matrice</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Source array</value>
+                <value xml:lang="fr">Matrice source</value>
+              </prop>
+            </node>
+            <node oor:name="rowNumbers" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Row numbers</value>
+                <value xml:lang="fr">Numéros de lignes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">1-based row numbers to select</value>
+                <value xml:lang="fr">Numéros des lignes à sélectionner, à partir de 1</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPTOCOL" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPTOCOL</value>
+            <value xml:lang="fr">JPTOCOL</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Convert an array to a column</value>
+            <value xml:lang="fr">Convertit une matrice en colonne</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array to convert</value>
+                <value xml:lang="fr">Matrice à convertir</value>
+              </prop>
+            </node>
+            <node oor:name="ignore" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Ignore</value>
+                <value xml:lang="fr">Ignorer</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Values to ignore according to the selected mode</value>
+                <value xml:lang="fr">Valeurs à ignorer selon le mode choisi</value>
+              </prop>
+            </node>
+            <node oor:name="scanByColumn" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Scan by column</value>
+                <value xml:lang="fr">Parcourir par colonne</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Read the source column by column</value>
+                <value xml:lang="fr">Parcourt la matrice source colonne par colonne</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPTOROW" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPTOROW</value>
+            <value xml:lang="fr">JPTOROW</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Convert an array to a row</value>
+            <value xml:lang="fr">Convertit une matrice en ligne</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array to convert</value>
+                <value xml:lang="fr">Matrice à convertir</value>
+              </prop>
+            </node>
+            <node oor:name="ignore" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Ignore</value>
+                <value xml:lang="fr">Ignorer</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Values to ignore according to the selected mode</value>
+                <value xml:lang="fr">Valeurs à ignorer selon le mode choisi</value>
+              </prop>
+            </node>
+            <node oor:name="scanByColumn" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Scan by column</value>
+                <value xml:lang="fr">Parcourir par colonne</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Read the source column by column</value>
+                <value xml:lang="fr">Parcourt la matrice source colonne par colonne</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPWRAPROWS" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPWRAPROWS</value>
+            <value xml:lang="fr">JPWRAPROWS</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Wrap a vector into rows</value>
+            <value xml:lang="fr">Réorganise un vecteur en lignes</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Source values</value>
+                <value xml:lang="fr">Valeurs sources</value>
+              </prop>
+            </node>
+            <node oor:name="wrapCount" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Wrap count</value>
+                <value xml:lang="fr">Nombre par ligne</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Number of values in each row</value>
+                <value xml:lang="fr">Nombre de valeurs par ligne</value>
+              </prop>
+            </node>
+            <node oor:name="padWith" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Padding value</value>
+                <value xml:lang="fr">Valeur de remplissage</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Value used to fill the last row</value>
+                <value xml:lang="fr">Valeur utilisée pour compléter la dernière ligne</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPWRAPCOLS" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPWRAPCOLS</value>
+            <value xml:lang="fr">JPWRAPCOLS</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Wrap a vector into columns</value>
+            <value xml:lang="fr">Réorganise un vecteur en colonnes</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Source values</value>
+                <value xml:lang="fr">Valeurs sources</value>
+              </prop>
+            </node>
+            <node oor:name="wrapCount" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Wrap count</value>
+                <value xml:lang="fr">Nombre par colonne</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Number of values in each column</value>
+                <value xml:lang="fr">Nombre de valeurs par colonne</value>
+              </prop>
+            </node>
+            <node oor:name="padWith" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Padding value</value>
+                <value xml:lang="fr">Valeur de remplissage</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Value used to fill the last column</value>
+                <value xml:lang="fr">Valeur utilisée pour compléter la dernière colonne</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPFLATTEN" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPFLATTEN</value>
+            <value xml:lang="fr">JPFLATTEN</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Flatten an array into a single row</value>
+            <value xml:lang="fr">Aplatie une matrice en une seule ligne</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array to flatten</value>
+                <value xml:lang="fr">Matrice à aplatir</value>
+              </prop>
+            </node>
+            <node oor:name="byCol" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">By column</value>
+                <value xml:lang="fr">Par colonne</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Read values column by column</value>
+                <value xml:lang="fr">Parcourt les valeurs colonne par colonne</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPXLOOKUP" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPXLOOKUP</value>
+            <value xml:lang="fr">JPXLOOKUP</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Look up a value and return matching array data</value>
+            <value xml:lang="fr">Recherche une valeur et renvoie les données correspondantes</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="lookupValue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Lookup value</value>
+                <value xml:lang="fr">Valeur recherchée</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Value to find</value>
+                <value xml:lang="fr">Valeur à rechercher</value>
+              </prop>
+            </node>
+            <node oor:name="lookupArray" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Lookup array</value>
+                <value xml:lang="fr">Matrice de recherche</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array in which to search</value>
+                <value xml:lang="fr">Matrice dans laquelle effectuer la recherche</value>
+              </prop>
+            </node>
+            <node oor:name="returnArray" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Return array</value>
+                <value xml:lang="fr">Matrice de résultat</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array from which to return matching data</value>
+                <value xml:lang="fr">Matrice contenant les données à renvoyer</value>
+              </prop>
+            </node>
+            <node oor:name="ifNotFound" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">If not found</value>
+                <value xml:lang="fr">Si non trouvé</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Value returned when no match is found</value>
+                <value xml:lang="fr">Valeur renvoyée si aucune correspondance n’est trouvée</value>
+              </prop>
+            </node>
+            <node oor:name="matchMode" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Match mode</value>
+                <value xml:lang="fr">Mode de correspondance</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Exact, approximate or wildcard matching mode</value>
+                <value xml:lang="fr">Mode de correspondance exacte, approchée ou avec jokers</value>
+              </prop>
+            </node>
+            <node oor:name="searchMode" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Search mode</value>
+                <value xml:lang="fr">Mode de recherche</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Direction or search strategy</value>
+                <value xml:lang="fr">Sens ou stratégie de recherche</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPXMATCH" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPXMATCH</value>
+            <value xml:lang="fr">JPXMATCH</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Return the position of a matching value</value>
+            <value xml:lang="fr">Renvoie la position d’une valeur correspondante</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="lookupValue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Lookup value</value>
+                <value xml:lang="fr">Valeur recherchée</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Value to find</value>
+                <value xml:lang="fr">Valeur à rechercher</value>
+              </prop>
+            </node>
+            <node oor:name="lookupArray" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Lookup array</value>
+                <value xml:lang="fr">Matrice de recherche</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array in which to search</value>
+                <value xml:lang="fr">Matrice dans laquelle effectuer la recherche</value>
+              </prop>
+            </node>
+            <node oor:name="matchMode" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Match mode</value>
+                <value xml:lang="fr">Mode de correspondance</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Exact, approximate or wildcard matching mode</value>
+                <value xml:lang="fr">Mode de correspondance exacte, approchée ou avec jokers</value>
+              </prop>
+            </node>
+            <node oor:name="searchMode" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Search mode</value>
+                <value xml:lang="fr">Mode de recherche</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Direction or search strategy</value>
+                <value xml:lang="fr">Sens ou stratégie de recherche</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPCHOOSE" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPCHOOSE</value>
+            <value xml:lang="fr">JPCHOOSE</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Choose a value by index</value>
+            <value xml:lang="fr">Choisit une valeur selon son indice</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="indexNum" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Index number</value>
+                <value xml:lang="fr">Numéro d’indice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Position of the value to return</value>
+                <value xml:lang="fr">Position de la valeur à renvoyer</value>
+              </prop>
+            </node>
+            <node oor:name="values" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Values</value>
+                <value xml:lang="fr">Valeurs</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Available values</value>
+                <value xml:lang="fr">Valeurs disponibles</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPTEXTBEFORE" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPTEXTBEFORE</value>
+            <value xml:lang="fr">JPTEXTBEFORE</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Return text before a delimiter</value>
+            <value xml:lang="fr">Renvoie le texte situé avant un séparateur</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="textvalue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Text</value>
+                <value xml:lang="fr">Texte</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Source text</value>
+                <value xml:lang="fr">Texte source</value>
+              </prop>
+            </node>
+            <node oor:name="delimiter" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Delimiter</value>
+                <value xml:lang="fr">Séparateur</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Text delimiter</value>
+                <value xml:lang="fr">Séparateur de texte</value>
+              </prop>
+            </node>
+            <node oor:name="instanceNum" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Instance number</value>
+                <value xml:lang="fr">Numéro d’occurrence</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Delimiter occurrence to use; negative counts from the end</value>
+                <value xml:lang="fr">Occurrence du séparateur ; une valeur négative compte depuis la fin</value>
+              </prop>
+            </node>
+            <node oor:name="matchMode" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Match mode</value>
+                <value xml:lang="fr">Mode de correspondance</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Case-sensitive or case-insensitive matching</value>
+                <value xml:lang="fr">Recherche sensible ou non à la casse</value>
+              </prop>
+            </node>
+            <node oor:name="matchEnd" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Match end</value>
+                <value xml:lang="fr">Correspondance en fin</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Whether the end of text can count as a delimiter</value>
+                <value xml:lang="fr">Indique si la fin du texte peut être considérée comme un séparateur</value>
+              </prop>
+            </node>
+            <node oor:name="ifNotFound" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">If not found</value>
+                <value xml:lang="fr">Si non trouvé</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Value returned when the delimiter is not found</value>
+                <value xml:lang="fr">Valeur renvoyée si le séparateur est introuvable</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPTEXTAFTER" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPTEXTAFTER</value>
+            <value xml:lang="fr">JPTEXTAFTER</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Return text after a delimiter</value>
+            <value xml:lang="fr">Renvoie le texte situé après un séparateur</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="textvalue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Text</value>
+                <value xml:lang="fr">Texte</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Source text</value>
+                <value xml:lang="fr">Texte source</value>
+              </prop>
+            </node>
+            <node oor:name="delimiter" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Delimiter</value>
+                <value xml:lang="fr">Séparateur</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Text delimiter</value>
+                <value xml:lang="fr">Séparateur de texte</value>
+              </prop>
+            </node>
+            <node oor:name="instanceNum" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Instance number</value>
+                <value xml:lang="fr">Numéro d’occurrence</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Delimiter occurrence to use; negative counts from the end</value>
+                <value xml:lang="fr">Occurrence du séparateur ; une valeur négative compte depuis la fin</value>
+              </prop>
+            </node>
+            <node oor:name="matchMode" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Match mode</value>
+                <value xml:lang="fr">Mode de correspondance</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Case-sensitive or case-insensitive matching</value>
+                <value xml:lang="fr">Recherche sensible ou non à la casse</value>
+              </prop>
+            </node>
+            <node oor:name="matchEnd" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Match end</value>
+                <value xml:lang="fr">Correspondance en fin</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Whether the end of text can count as a delimiter</value>
+                <value xml:lang="fr">Indique si la fin du texte peut être considérée comme un séparateur</value>
+              </prop>
+            </node>
+            <node oor:name="ifNotFound" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">If not found</value>
+                <value xml:lang="fr">Si non trouvé</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Value returned when the delimiter is not found</value>
+                <value xml:lang="fr">Valeur renvoyée si le séparateur est introuvable</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPCONCAT" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPCONCAT</value>
+            <value xml:lang="fr">JPCONCAT</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Concatenate values from an array</value>
+            <value xml:lang="fr">Concatène les valeurs d’une matrice</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Values to concatenate</value>
+                <value xml:lang="fr">Valeurs à concaténer</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPARRAYTOTEXT" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPARRAYTOTEXT</value>
+            <value xml:lang="fr">JPARRAYTOTEXT</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Convert an array to text</value>
+            <value xml:lang="fr">Convertit une matrice en texte</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Array to convert</value>
+                <value xml:lang="fr">Matrice à convertir</value>
+              </prop>
+            </node>
+            <node oor:name="format" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Format</value>
+                <value xml:lang="fr">Format</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Output text format</value>
+                <value xml:lang="fr">Format du texte produit</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPMAP" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPMAP</value>
+            <value xml:lang="fr">JPMAP</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Apply an expression to each array value</value>
+            <value xml:lang="fr">Applique une expression à chaque valeur d’une matrice</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Source array</value>
+                <value xml:lang="fr">Matrice source</value>
+              </prop>
+            </node>
+            <node oor:name="expression" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Expression</value>
+                <value xml:lang="fr">Expression</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Expression evaluated for each value; use x for the current value</value>
+                <value xml:lang="fr">Expression évaluée pour chaque valeur ; utiliser x pour la valeur courante</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPREDUCE" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPREDUCE</value>
+            <value xml:lang="fr">JPREDUCE</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Accumulate array values into one result</value>
+            <value xml:lang="fr">Accumule les valeurs d’une matrice en un résultat</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="initialValue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Initial value</value>
+                <value xml:lang="fr">Valeur initiale</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Starting accumulator value</value>
+                <value xml:lang="fr">Valeur initiale de l’accumulateur</value>
+              </prop>
+            </node>
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Values to process</value>
+                <value xml:lang="fr">Valeurs à traiter</value>
+              </prop>
+            </node>
+            <node oor:name="expression" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Expression</value>
+                <value xml:lang="fr">Expression</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Accumulator expression; use acc and x</value>
+                <value xml:lang="fr">Expression d’accumulation ; utiliser acc et x</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPSCAN" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPSCAN</value>
+            <value xml:lang="fr">JPSCAN</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Return intermediate accumulation results</value>
+            <value xml:lang="fr">Renvoie les résultats intermédiaires d’une accumulation</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="initialValue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Initial value</value>
+                <value xml:lang="fr">Valeur initiale</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Starting accumulator value</value>
+                <value xml:lang="fr">Valeur initiale de l’accumulateur</value>
+              </prop>
+            </node>
+            <node oor:name="array" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Array</value>
+                <value xml:lang="fr">Matrice</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Values to process</value>
+                <value xml:lang="fr">Valeurs à traiter</value>
+              </prop>
+            </node>
+            <node oor:name="expression" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Expression</value>
+                <value xml:lang="fr">Expression</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Accumulator expression; use acc and x</value>
+                <value xml:lang="fr">Expression d’accumulation ; utiliser acc et x</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPMAKEARRAY" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPMAKEARRAY</value>
+            <value xml:lang="fr">JPMAKEARRAY</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Create an array using an expression</value>
+            <value xml:lang="fr">Crée une matrice à l’aide d’une expression</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="rows" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Rows</value>
+                <value xml:lang="fr">Lignes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Number of rows</value>
+                <value xml:lang="fr">Nombre de lignes</value>
+              </prop>
+            </node>
+            <node oor:name="cols" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Columns</value>
+                <value xml:lang="fr">Colonnes</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Number of columns</value>
+                <value xml:lang="fr">Nombre de colonnes</value>
+              </prop>
+            </node>
+            <node oor:name="expression" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Expression</value>
+                <value xml:lang="fr">Expression</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Expression evaluated for each cell; use row and col</value>
+                <value xml:lang="fr">Expression évaluée pour chaque cellule ; utiliser row et col</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+        <node oor:name="JPISOMITTED" oor:op="replace">
+          <prop oor:name="DisplayName">
+            <value xml:lang="en">JPISOMITTED</value>
+            <value xml:lang="fr">JPISOMITTED</value>
+          </prop>
+          <prop oor:name="Description">
+            <value xml:lang="en">Check whether an argument was omitted</value>
+            <value xml:lang="fr">Vérifie si un argument a été omis</value>
+          </prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="argumentValue" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Argument</value>
+                <value xml:lang="fr">Argument</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Argument Value</value>
+                <value xml:lang="fr">Valeur de l'argument</value>
+              </prop>
+            </node>
+            <node oor:name="isProvided" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">IsProvided</value>
+                <value xml:lang="fr">ArgFourni</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Is Provided</value>
+                <value xml:lang="fr">Argument fourni</value>
+              </prop>
+            </node>
+          </node>
+        </node>
+      </node>
+    </node>
+  </node>
+
+</oor:component-data>

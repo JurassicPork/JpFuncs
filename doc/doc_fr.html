@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Documentation de JpFuncs – Extension LibreOffice Calc</title><style>
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,"Open Sans","Helvetica Neue",sans-serif;line-height:1.55;margin:2rem auto;max-width:950px;padding:0 1rem;color:#222;background:#fafafa}
+h1,h2,h3,h4{color:#1f3b57}h1{border-bottom:2px solid #ccc;padding-bottom:.3rem}
+code{font-family:"Fira Code",Consolas,"Courier New",monospace;background:#f3f3f3;padding:.1rem .25rem;border-radius:3px}
+pre{background:#f3f3f3;padding:.75rem;border-radius:4px;overflow-x:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border:1px solid #ddd;padding:.4rem .6rem;text-align:left;vertical-align:top}th{background:#e9eef5}
+.tag{display:inline-block;background:#e9eef5;color:#1f3b57;border-radius:3px;padding:.1rem .4rem;margin-right:.2rem;font-size:.85rem}
+.note{border-left:4px solid #1f3b57;background:#eef3f9;padding:.6rem .8rem;margin:1rem 0;font-size:.92rem}
+nav{background:#f1f4f8;border:1px solid #e1e6ed;padding:1rem;border-radius:5px}
+nav a{color:#1f3b57;text-decoration:none}nav a:hover{text-decoration:underline}
+.small{color:#555;font-size:.9rem}.function{border-top:1px solid #d8d8d8;padding-top:1.2rem;margin-top:2rem}
+@media print{body{background:white;max-width:none}nav{display:none}a{color:inherit;text-decoration:none}}
+</style></head><body>
+<h1>📘 Documentation de JpFuncs – Extension A.O.O - L.O Calc</h1><p>JpFuncs ajoute à LibreOffice et OpenOffice Calc des fonctions de manipulation de matrices; de texte; de recherche; de combinatoire et de calcul par expressions. Les fonctions sont appelées dans les cellules comme des formules Calc.</p><div class="note">Cette documentation est établie à partir de l&#x27;implémentation Python fournie (JpFuncs.py). Les noms et l&#x27;ordre des arguments reprennent les méthodes UNO et les tables FUNCTION_PARAMETERS. Les paramètres ne sont pas supposés facultatifs : le fichier Python expose des signatures à nombre fixe d&#x27;arguments.</div><hr>
+<h2>📚 Liste des fonctions</h2><nav><ol>
+<li><a href="#JPSEQUENCE"><code>JPSEQUENCE</code></a></li>
+<li><a href="#JPUNIQUE"><code>JPUNIQUE</code></a></li>
+<li><a href="#JPTEXTSPLIT"><code>JPTEXTSPLIT</code></a></li>
+<li><a href="#JPTEXTJOIN"><code>JPTEXTJOIN</code></a></li>
+<li><a href="#JPPERMUTE"><code>JPPERMUTE</code></a></li>
+<li><a href="#JPREGEXTEST"><code>JPREGEXTEST</code></a></li>
+<li><a href="#JPREGEXEXTRACT"><code>JPREGEXEXTRACT</code></a></li>
+<li><a href="#JPREGEXREPLACE"><code>JPREGEXREPLACE</code></a></li>
+<li><a href="#JPREGEXSPLIT"><code>JPREGEXSPLIT</code></a></li>
+<li><a href="#JPREGEXFIND"><code>JPREGEXFIND</code></a></li>
+<li><a href="#JPTRANSPOSE"><code>JPTRANSPOSE</code></a></li>
+<li><a href="#JPFILTER"><code>JPFILTER</code></a></li>
+<li><a href="#JPSORT"><code>JPSORT</code></a></li>
+<li><a href="#JPSORTBY"><code>JPSORTBY</code></a></li>
+<li><a href="#JPVSTACK"><code>JPVSTACK</code></a></li>
+<li><a href="#JPHSTACK"><code>JPHSTACK</code></a></li>
+<li><a href="#JPEXPAND"><code>JPEXPAND</code></a></li>
+<li><a href="#JPTAKE"><code>JPTAKE</code></a></li>
+<li><a href="#JPDROP"><code>JPDROP</code></a></li>
+<li><a href="#JPCOLS"><code>JPCOLS</code></a></li>
+<li><a href="#JPROWS"><code>JPROWS</code></a></li>
+<li><a href="#JPTOCOL"><code>JPTOCOL</code></a></li>
+<li><a href="#JPTOROW"><code>JPTOROW</code></a></li>
+<li><a href="#JPWRAPROWS"><code>JPWRAPROWS</code></a></li>
+<li><a href="#JPWRAPCOLS"><code>JPWRAPCOLS</code></a></li>
+<li><a href="#JPFLATTEN"><code>JPFLATTEN</code></a></li>
+<li><a href="#JPXLOOKUP"><code>JPXLOOKUP</code></a></li>
+<li><a href="#JPXMATCH"><code>JPXMATCH</code></a></li>
+<li><a href="#JPCHOOSE"><code>JPCHOOSE</code></a></li>
+<li><a href="#JPTEXTBEFORE"><code>JPTEXTBEFORE</code></a></li>
+<li><a href="#JPTEXTAFTER"><code>JPTEXTAFTER</code></a></li>
+<li><a href="#JPCONCAT"><code>JPCONCAT</code></a></li>
+<li><a href="#JPARRAYTOTEXT"><code>JPARRAYTOTEXT</code></a></li>
+<li><a href="#JPMAP"><code>JPMAP</code></a></li>
+<li><a href="#JPREDUCE"><code>JPREDUCE</code></a></li>
+<li><a href="#JPSCAN"><code>JPSCAN</code></a></li>
+<li><a href="#JPMAKEARRAY"><code>JPMAKEARRAY</code></a></li>
+<li><a href="#JPISOMITTED"><code>JPISOMITTED</code></a></li>
+</ol></nav>
+<h2>Liste des fonctions – aperçu</h2><table><thead><tr><th>Function</th><th>Category</th><th>Description</th></tr></thead><tbody><tr><td><a href="#JPSEQUENCE"><code>JPSEQUENCE</code></a></td><td>Matrices · Nombres</td><td>Génère une matrice de nombres en remplissant les cellules ligne par ligne. Les valeurs sont renvoyées comme nombres flottants.</td></tr><tr><td><a href="#JPUNIQUE"><code>JPUNIQUE</code></a></td><td>Matrices · Valeurs uniques</td><td>En mode lignes (byColumn=FALSE); compare les lignes entières et conserve leur première occurrence; ou uniquement les lignes apparaissant une fois. En mode colonnes (TRUE); effectue cette opération indépendamment dans chaque colonne.</td></tr><tr><td><a href="#JPTEXTSPLIT"><code>JPTEXTSPLIT</code></a></td><td>Texte · Matrices</td><td>Découpe un texte en matrice. Les séparateurs de ligne sont appliqués avant les séparateurs de colonne. Chaque argument séparateur peut être une chaîne ou une liste de chaînes ; les séparateurs sont appliqués successivement. Si ignoreEmpty est TRUE; les champs vides ou composés d&#x27;espaces sont retirés dans chaque ligne.</td></tr><tr><td><a href="#JPTEXTJOIN"><code>JPTEXTJOIN</code></a></td><td>Texte · Concaténation</td><td>Concatène les valeurs d&#x27;une matrice en parcourant les lignes; en insérant le séparateur entre les valeurs. Si ignoreEmpty est TRUE; les valeurs vides ou composées uniquement d&#x27;espaces sont ignorées.</td></tr><tr><td><a href="#JPPERMUTE"><code>JPPERMUTE</code></a></td><td>Combinatoire · Matrices</td><td>Aplati la matrice source et retire les cellules égales à une chaîne vide ou à None; puis génère des combinaisons ou des arrangements. mode=&quot;C&quot; produit des combinaisons ; mode=&quot;P&quot; produit des permutations/arrangements. repeat active les répétitions. size détermine la taille de chaque résultat.</td></tr><tr><td><a href="#JPREGEXTEST"><code>JPREGEXTEST</code></a></td><td>Texte · Expressions régulières</td><td>Renvoie TRUE si l&#x27;expression régulière trouve au moins une correspondance dans le texte. En cas d&#x27;expression régulière invalide ou d&#x27;erreur; renvoie FALSE.</td></tr><tr><td><a href="#JPREGEXEXTRACT"><code>JPREGEXEXTRACT</code></a></td><td>Texte · Expressions régulières</td><td>Extrait les correspondances d&#x27;une expression régulière. returnMode=0 renvoie le groupe demandé pour l&#x27;occurrence indiquée ; 1 et 2 renvoient toutes les correspondances sous forme d&#x27;une matrice à une colonne. captureGroup=0 désigne la correspondance complète. En l&#x27;absence de résultat ou en cas d&#x27;erreur; renvoie une cellule vide.</td></tr><tr><td><a href="#JPREGEXREPLACE"><code>JPREGEXREPLACE</code></a></td><td>Texte · Expressions régulières</td><td>Remplace les correspondances de l&#x27;expression régulière. maxReplacements=0 remplace toutes les occurrences ; une valeur positive limite le nombre de remplacements. En cas d&#x27;erreur; renvoie une chaîne vide.</td></tr><tr><td><a href="#JPREGEXSPLIT"><code>JPREGEXSPLIT</code></a></td><td>Texte · Expressions régulières</td><td>Découpe un texte selon une expression régulière et renvoie les morceaux sur une seule ligne. maxSplits=0 signifie qu&#x27;il n&#x27;y a pas de limite. ignoreEmpty=TRUE supprime les morceaux vides ou composés d&#x27;espaces. En cas d&#x27;erreur; renvoie une cellule vide.</td></tr><tr><td><a href="#JPREGEXFIND"><code>JPREGEXFIND</code></a></td><td>Texte · Expressions régulières</td><td>Renvoie la position; indexée à partir de 1; du début de l&#x27;occurrence demandée. Renvoie 0 si aucune correspondance n&#x27;est trouvée ou en cas d&#x27;erreur.</td></tr><tr><td><a href="#JPTRANSPOSE"><code>JPTRANSPOSE</code></a></td><td>Matrices · Réorganisation</td><td>Inverse les lignes et les colonnes. Les lignes de longueur inégale sont complétées par des chaînes vides avant la transposition.</td></tr><tr><td><a href="#JPFILTER"><code>JPFILTER</code></a></td><td>Matrices · Filtrage</td><td>Filtre les lignes de la matrice. Pour chaque ligne; seul le premier élément de la ligne correspondante de include détermine si elle est conservée (conversion booléenne Python). Si include est plus court que array; le traitement s&#x27;arrête à sa dernière ligne. Renvoie ifEmpty si aucune ligne n&#x27;est retenue.</td></tr><tr><td><a href="#JPSORT"><code>JPSORT</code></a></td><td>Matrices · Tri</td><td>Trie les lignes selon la colonne indiquée; ou les colonnes selon la ligne indiquée lorsque byCol=TRUE. Les indices commencent à 1. sortOrder négatif trie dans l&#x27;ordre inverse ; toute autre valeur trie dans l&#x27;ordre croissant. Les clés sont ordonnées par type : valeurs None; nombres; puis texte (sans distinction de casse).</td></tr><tr><td><a href="#JPSORTBY"><code>JPSORTBY</code></a></td><td>Matrices · Tri</td><td>Trie les lignes de array selon une clé externe. La première colonne de byArray fournit une clé par ligne. Si le nombre de clés ne correspond pas au nombre de lignes; la matrice d&#x27;origine est renvoyée (rectangulaire).</td></tr><tr><td><a href="#JPVSTACK"><code>JPVSTACK</code></a></td><td>Matrices · Assemblage</td><td>Empile verticalement les matrices reçues. Les lignes sont complétées par des chaînes vides pour que toutes aient la largeur maximale.</td></tr><tr><td><a href="#JPHSTACK"><code>JPHSTACK</code></a></td><td>Matrices · Assemblage</td><td>Assemble les matrices horizontalement. Si une matrice possède moins de lignes que la plus grande; des cellules vides sont ajoutées à sa place pour les lignes manquantes.</td></tr><tr><td><a href="#JPEXPAND"><code>JPEXPAND</code></a></td><td>Matrices · Extension</td><td>Agrandit la matrice au minimum jusqu&#x27;au nombre de lignes et de colonnes demandé. Les dimensions existantes ne sont jamais réduites. Les nouvelles cellules sont remplies avec padWith. Une dimension négative renvoie une matrice 1×1 contenant padWith.</td></tr><tr><td><a href="#JPTAKE"><code>JPTAKE</code></a></td><td>Matrices · Extraction</td><td>Extrait des lignes et des colonnes. Une valeur positive conserve les premières lignes/colonnes ; une valeur négative conserve les dernières ; zéro conserve toute la dimension. La matrice est renvoyée sous forme rectangulaire.</td></tr><tr><td><a href="#JPDROP"><code>JPDROP</code></a></td><td>Matrices · Extraction</td><td>Supprime des lignes et des colonnes. Une valeur positive supprime depuis le début ; une valeur négative supprime depuis la fin ; zéro ne supprime rien.</td></tr><tr><td><a href="#JPCOLS"><code>JPCOLS</code></a></td><td>Matrices · Sélection</td><td>Sélectionne les colonnes dont les numéros sont fournis. La numérotation commence à 1. Les indices peuvent être transmis sous forme scalaire ou de matrice/liste. Un indice hors limites produit une cellule vide à cette position.</td></tr><tr><td><a href="#JPROWS"><code>JPROWS</code></a></td><td>Matrices · Sélection</td><td>Sélectionne les lignes dans l&#x27;ordre des numéros fournis. La numérotation commence à 1. Les indices hors limites sont ignorés.</td></tr><tr><td><a href="#JPTOCOL"><code>JPTOCOL</code></a></td><td>Matrices · Conversion</td><td>Convertit la matrice en une colonne. Par défaut; parcourt ligne par ligne. scanByColumn=TRUE parcourt colonne par colonne. ignore=1 ou 3 retire les valeurs None et les chaînes vides ; les modes 2 et 3 sont annoncés pour les erreurs; mais le code ne comporte pas de détection effective des cellules d&#x27;erreur.</td></tr><tr><td><a href="#JPTOROW"><code>JPTOROW</code></a></td><td>Matrices · Conversion</td><td>Convertit la matrice en une seule ligne. Le parcours est ligne par ligne par défaut; ou colonne par colonne si scanByColumn=TRUE. ignore=1 ou 3 retire les valeurs None et les chaînes vides ; les erreurs ne sont pas détectées explicitement.</td></tr><tr><td><a href="#JPWRAPROWS"><code>JPWRAPROWS</code></a></td><td>Matrices · Réorganisation</td><td>Aplati la matrice ligne par ligne puis répartit les valeurs en lignes de wrapCount éléments. La dernière ligne est complétée avec padWith. Si wrapCount est inférieur ou égal à zéro ou si l&#x27;entrée est vide; renvoie une cellule contenant padWith.</td></tr><tr><td><a href="#JPWRAPCOLS"><code>JPWRAPCOLS</code></a></td><td>Matrices · Réorganisation</td><td>Aplati la matrice ligne par ligne puis répartit les valeurs en colonnes de wrapCount éléments. Les colonnes incomplètes sont complétées avec padWith.</td></tr><tr><td><a href="#JPFLATTEN"><code>JPFLATTEN</code></a></td><td>Matrices · Conversion</td><td>Aplatit la matrice en une colonne. byCol=FALSE parcourt ligne par ligne ; byCol=TRUE parcourt colonne par colonne. Les lignes irrégulières sont complétées par des chaînes vides avant le parcours.</td></tr><tr><td><a href="#JPXLOOKUP"><code>JPXLOOKUP</code></a></td><td>Recherche · Correspondance</td><td>Recherche lookupValue dans la matrice aplatie lookupArray et renvoie la ligne de même indice dans returnArray. La comparaison exacte est insensible à la casse pour les valeurs converties en texte. Les modes approximatifs recherchent la meilleure valeur inférieure ou supérieure parmi les candidats comparables. searchMode=-1 inverse l&#x27;ordre de recherche pour la correspondance exacte/générique ; les modes binaires 2 et -2 ne sont pas implémentés comme recherches binaires dans le code.</td></tr><tr><td><a href="#JPXMATCH"><code>JPXMATCH</code></a></td><td>Recherche · Position</td><td>Renvoie la position (à partir de 1) de la valeur recherchée dans la matrice aplatie. Renvoie 0 si aucune correspondance n&#x27;est trouvée. Les modes de correspondance et de recherche sont les mêmes que pour JPXLOOKUP.</td></tr><tr><td><a href="#JPCHOOSE"><code>JPCHOOSE</code></a></td><td>Recherche · Sélection</td><td>Sélectionne une valeur dans la séquence values. L&#x27;indice commence à 1. Si l&#x27;indice est hors limites; renvoie le texte « Err Index » ; en cas d&#x27;exception; renvoie « Exception ».</td></tr><tr><td><a href="#JPTEXTBEFORE"><code>JPTEXTBEFORE</code></a></td><td>Texte · Extraction</td><td>Renvoie la partie du texte située avant l&#x27;occurrence demandée du séparateur. instanceNum positif compte depuis le début ; négatif depuis la fin ; zéro renvoie ifNotFound. matchMode=0 respecte la casse ; toute autre valeur ignore la casse. Si matchEnd=TRUE et qu&#x27;aucun séparateur n&#x27;est trouvé; renvoie le texte entier.</td></tr><tr><td><a href="#JPTEXTAFTER"><code>JPTEXTAFTER</code></a></td><td>Texte · Extraction</td><td>Renvoie la partie du texte située après l&#x27;occurrence demandée du séparateur. instanceNum positif compte depuis le début ; négatif depuis la fin ; zéro renvoie ifNotFound. matchMode=0 respecte la casse ; toute autre valeur ignore la casse. Si matchEnd=TRUE et qu&#x27;aucun séparateur n&#x27;est trouvé; renvoie une chaîne vide.</td></tr><tr><td><a href="#JPCONCAT"><code>JPCONCAT</code></a></td><td>Texte · Concaténation</td><td>Concatène toutes les valeurs de la matrice; ligne par ligne; sans ajouter de séparateur. Les valeurs None sont ignorées.</td></tr><tr><td><a href="#JPARRAYTOTEXT"><code>JPARRAYTOTEXT</code></a></td><td>Texte · Conversion</td><td>Convertit une matrice en texte. format=0 produit une représentation simplifiée : les colonnes sont séparées par des virgules et les lignes par des points-virgules. format=1 ajoute des accolades; entoure chaque valeur de guillemets et double les guillemets internes.</td></tr><tr><td><a href="#JPMAP"><code>JPMAP</code></a></td><td>Calcul matriciel · Expressions</td><td>Évalue une expression séparément pour chaque élément de la matrice et conserve sa forme. La variable x représente la valeur courante. Une erreur d&#x27;évaluation pour un élément produit une chaîne vide à cet emplacement.</td></tr><tr><td><a href="#JPREDUCE"><code>JPREDUCE</code></a></td><td>Calcul matriciel · Agrégation</td><td>Parcourt les valeurs de la matrice ligne par ligne et met à jour un accumulateur. Les variables disponibles sont acc (valeur accumulée) et x (élément courant). Renvoie l&#x27;accumulateur final dans une matrice 1×1 ; une erreur renvoie une cellule vide.</td></tr><tr><td><a href="#JPSCAN"><code>JPSCAN</code></a></td><td>Calcul matriciel · Cumul intermédiaire</td><td>Effectue le même cumul que JPREDUCE; mais renvoie chaque valeur intermédiaire en conservant la forme de la matrice d&#x27;origine. Les variables disponibles sont acc et x. En cas d&#x27;erreur; renvoie une matrice 1×1 vide.</td></tr><tr><td><a href="#JPMAKEARRAY"><code>JPMAKEARRAY</code></a></td><td>Calcul matriciel · Génération</td><td>Construit une matrice en évaluant une expression pour chaque couple de coordonnées. row et col commencent à 1. Les dimensions doivent être positives et le nombre total de cellules ne doit pas dépasser 100 000 ; sinon; renvoie une matrice vide (ou une matrice 1×1 vide si la limite est dépassée).</td></tr><tr><td><a href="#JPISOMITTED"><code>JPISOMITTED</code></a></td><td>Arguments · Contrôle</td><td>Renvoie TRUE lorsque isProvided est faux, et FALSE lorsqu&#x27;il est vrai. Le code ne teste pas directement argumentValue : ce second paramètre est conservé dans la signature UNO mais seul isProvided détermine le résultat.</td></tr></tbody></table>
+<section class="function" id="JPSEQUENCE"><h2>🧩 1. <code>JPSEQUENCE</code></h2><p><span class="tag">Matrices · Nombres</span></p>
+<h3>Syntaxe</h3><pre><code>JPSEQUENCE(rows; cols; start; step)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>rows</strong>: Nombre de lignes à produire.</li>
+<li><strong>cols</strong>: Nombre de colonnes à produire.</li>
+<li><strong>start</strong>: Première valeur de la séquence.</li>
+<li><strong>step</strong>: Incrément ajouté à chaque cellule.</li>
+</ul><h3>Description</h3><p>Génère une matrice de nombres en remplissant les cellules ligne par ligne. Les valeurs sont renvoyées comme nombres flottants.</p><h3>Exemple</h3><pre><code>=JPSEQUENCE(3; 4; 1; 0.5)</code></pre><h3>Comportement / résultat</h3><pre><code>1   1,5   2   2,5
+3   3,5   4   4,5
+5   5,5   6   6,5</code></pre></section>
+<section class="function" id="JPUNIQUE"><h2>🧩 2. <code>JPUNIQUE</code></h2><p><span class="tag">Matrices · Valeurs uniques</span></p>
+<h3>Syntaxe</h3><pre><code>JPUNIQUE(range; byColumn; exactlyOnce)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>range</strong>: Plage ou matrice source.</li>
+<li><strong>byColumn</strong>: FALSE : dédoublonne les lignes. TRUE : traite chaque colonne séparément.</li>
+<li><strong>exactlyOnce</strong>: FALSE : conserve la première occurrence. TRUE : conserve uniquement les éléments/lignes apparaissant une seule fois.</li>
+</ul><h3>Description</h3><p>En mode lignes (byColumn=FALSE); compare les lignes entières et conserve leur première occurrence; ou uniquement les lignes apparaissant une fois. En mode colonnes (TRUE); effectue cette opération indépendamment dans chaque colonne.</p><h3>Exemple</h3><pre><code>=JPUNIQUE(A1:A10; FALSE; FALSE)</code></pre><h3>Comportement / résultat</h3><pre><code>Retourne une seule occurrence de chaque ligne distincte.</code></pre></section>
+<section class="function" id="JPTEXTSPLIT"><h2>🧩 3. <code>JPTEXTSPLIT</code></h2><p><span class="tag">Texte · Matrices</span></p>
+<h3>Syntaxe</h3><pre><code>JPTEXTSPLIT(text; colDelim; rowDelim; ignoreEmpty)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>text</strong>: Texte à découper.</li>
+<li><strong>colDelim</strong>: Un séparateur de colonne ou une liste de séparateurs.</li>
+<li><strong>rowDelim</strong>: Un séparateur de ligne ou une liste ; une valeur vide signifie aucun séparateur de ligne.</li>
+<li><strong>ignoreEmpty</strong>: TRUE pour supprimer les champs vides ou ne contenant que des espaces.</li>
+</ul><h3>Description</h3><p>Découpe un texte en matrice. Les séparateurs de ligne sont appliqués avant les séparateurs de colonne. Chaque argument séparateur peut être une chaîne ou une liste de chaînes ; les séparateurs sont appliqués successivement. Si ignoreEmpty est TRUE; les champs vides ou composés d&#x27;espaces sont retirés dans chaque ligne.</p><h3>Exemple</h3><pre><code>=JPTEXTSPLIT(&quot;a;b;c&quot;; &quot;;&quot;; &quot;&quot;; FALSE)</code></pre><h3>Comportement / résultat</h3><pre><code>a | b | c</code></pre></section>
+<section class="function" id="JPTEXTJOIN"><h2>🧩 4. <code>JPTEXTJOIN</code></h2><p><span class="tag">Texte · Concaténation</span></p>
+<h3>Syntaxe</h3><pre><code>JPTEXTJOIN(delimiter; ignoreEmpty; range)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>delimiter</strong>: Texte inséré entre deux valeurs.</li>
+<li><strong>ignoreEmpty</strong>: TRUE pour ignorer les cellules vides ou composées d&#x27;espaces.</li>
+<li><strong>range</strong>: Plage ou matrice à parcourir.</li>
+</ul><h3>Description</h3><p>Concatène les valeurs d&#x27;une matrice en parcourant les lignes; en insérant le séparateur entre les valeurs. Si ignoreEmpty est TRUE; les valeurs vides ou composées uniquement d&#x27;espaces sont ignorées.</p><h3>Exemple</h3><pre><code>=JPTEXTJOIN(&quot; - &quot;; TRUE; A1:C2)</code></pre><h3>Comportement / résultat</h3><pre><code>Valeurs de la plage réunies avec « - ».</code></pre></section>
+<section class="function" id="JPPERMUTE"><h2>🧩 5. <code>JPPERMUTE</code></h2><p><span class="tag">Combinatoire · Matrices</span></p>
+<h3>Syntaxe</h3><pre><code>JPPERMUTE(range; mode; size; repeat)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>range</strong>: Plage ou matrice source; aplatie avant traitement.</li>
+<li><strong>mode</strong>: &quot;C&quot; pour les combinaisons ou &quot;P&quot; pour les arrangements/permutations.</li>
+<li><strong>size</strong>: Nombre d&#x27;éléments dans chaque résultat.</li>
+<li><strong>repeat</strong>: TRUE autorise la répétition des éléments.</li>
+</ul><h3>Description</h3><p>Aplati la matrice source et retire les cellules égales à une chaîne vide ou à None; puis génère des combinaisons ou des arrangements. mode=&quot;C&quot; produit des combinaisons ; mode=&quot;P&quot; produit des permutations/arrangements. repeat active les répétitions. size détermine la taille de chaque résultat.</p><h3>Exemple</h3><pre><code>=JPPERMUTE(A1:A4; &quot;C&quot;; 2; FALSE)</code></pre><h3>Comportement / résultat</h3><pre><code>Produit les combinaisons de 2 éléments parmi les valeurs non vides.</code></pre></section>
+<section class="function" id="JPREGEXTEST"><h2>🧩 6. <code>JPREGEXTEST</code></h2><p><span class="tag">Texte · Expressions régulières</span></p>
+<h3>Syntaxe</h3><pre><code>JPREGEXTEST(textvalue; pattern; caseSensitive)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>textvalue</strong>: Texte à tester.</li>
+<li><strong>pattern</strong>: Expression régulière compatible avec le module re de Python.</li>
+<li><strong>caseSensitive</strong>: TRUE pour respecter la casse ; FALSE pour ignorer la casse.</li>
+</ul><h3>Description</h3><p>Renvoie TRUE si l&#x27;expression régulière trouve au moins une correspondance dans le texte. En cas d&#x27;expression régulière invalide ou d&#x27;erreur; renvoie FALSE.</p><h3>Exemple</h3><pre><code>=JPREGEXTEST(A1; &quot;^[A-Z]{2}[0-9]+$&quot;; TRUE)</code></pre><h3>Comportement / résultat</h3><pre><code>TRUE si A1 commence par deux lettres majuscules suivies d&#x27;un ou plusieurs chiffres.</code></pre></section>
+<section class="function" id="JPREGEXEXTRACT"><h2>🧩 7. <code>JPREGEXEXTRACT</code></h2><p><span class="tag">Texte · Expressions régulières</span></p>
+<h3>Syntaxe</h3><pre><code>JPREGEXEXTRACT(textvalue; pattern; returnMode; occurrence; captureGroup; caseSensitive)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>textvalue</strong>: Texte source.</li>
+<li><strong>pattern</strong>: Expression régulière.</li>
+<li><strong>returnMode</strong>: 0 : occurrence demandée ; 1 ou 2 : toutes les correspondances en colonne.</li>
+<li><strong>occurrence</strong>: Numéro de correspondance à partir de 1; utilisé en mode 0.</li>
+<li><strong>captureGroup</strong>: Numéro du groupe capturant ; 0 désigne la correspondance complète.</li>
+<li><strong>caseSensitive</strong>: TRUE respecte la casse ; FALSE l&#x27;ignore.</li>
+</ul><h3>Description</h3><p>Extrait les correspondances d&#x27;une expression régulière. returnMode=0 renvoie le groupe demandé pour l&#x27;occurrence indiquée ; 1 et 2 renvoient toutes les correspondances sous forme d&#x27;une matrice à une colonne. captureGroup=0 désigne la correspondance complète. En l&#x27;absence de résultat ou en cas d&#x27;erreur; renvoie une cellule vide.</p><h3>Exemple</h3><pre><code>=JPREGEXEXTRACT(A1; &quot;([A-Z]+)-([0-9]+)&quot;; 0; 1; 2; TRUE)</code></pre><h3>Comportement / résultat</h3><pre><code>Extrait le deuxième groupe capturant de la première correspondance.</code></pre></section>
+<section class="function" id="JPREGEXREPLACE"><h2>🧩 8. <code>JPREGEXREPLACE</code></h2><p><span class="tag">Texte · Expressions régulières</span></p>
+<h3>Syntaxe</h3><pre><code>JPREGEXREPLACE(textvalue; pattern; replacement; maxReplacements; caseSensitive)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>textvalue</strong>: Texte à modifier.</li>
+<li><strong>pattern</strong>: Expression régulière à rechercher.</li>
+<li><strong>replacement</strong>: Texte de remplacement ; les références de groupes suivent les règles de re.sub.</li>
+<li><strong>maxReplacements</strong>: 0 pour toutes les occurrences ; sinon nombre maximal de remplacements.</li>
+<li><strong>caseSensitive</strong>: TRUE respecte la casse ; FALSE l&#x27;ignore.</li>
+</ul><h3>Description</h3><p>Remplace les correspondances de l&#x27;expression régulière. maxReplacements=0 remplace toutes les occurrences ; une valeur positive limite le nombre de remplacements. En cas d&#x27;erreur; renvoie une chaîne vide.</p><h3>Exemple</h3><pre><code>=JPREGEXREPLACE(A1; &quot;[0-9]+&quot;; &quot;#&quot;; 0; TRUE)</code></pre><h3>Comportement / résultat</h3><pre><code>Remplace chaque séquence de chiffres par #.</code></pre></section>
+<section class="function" id="JPREGEXSPLIT"><h2>🧩 9. <code>JPREGEXSPLIT</code></h2><p><span class="tag">Texte · Expressions régulières</span></p>
+<h3>Syntaxe</h3><pre><code>JPREGEXSPLIT(textvalue; pattern; maxSplits; caseSensitive; ignoreEmpty)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>textvalue</strong>: Texte à découper.</li>
+<li><strong>pattern</strong>: Expression régulière utilisée comme séparateur.</li>
+<li><strong>maxSplits</strong>: 0 pour un nombre illimité de séparations ; sinon maximum de séparations.</li>
+<li><strong>caseSensitive</strong>: TRUE respecte la casse ; FALSE l&#x27;ignore.</li>
+<li><strong>ignoreEmpty</strong>: TRUE pour retirer les morceaux vides ou composés d&#x27;espaces.</li>
+</ul><h3>Description</h3><p>Découpe un texte selon une expression régulière et renvoie les morceaux sur une seule ligne. maxSplits=0 signifie qu&#x27;il n&#x27;y a pas de limite. ignoreEmpty=TRUE supprime les morceaux vides ou composés d&#x27;espaces. En cas d&#x27;erreur; renvoie une cellule vide.</p><h3>Exemple</h3><pre><code>=JPREGEXSPLIT(A1; &quot;[;;]+&quot;; 0; FALSE; TRUE)</code></pre><h3>Comportement / résultat</h3><pre><code>Découpe A1 sur une ou plusieurs virgules ou points-virgules.</code></pre></section>
+<section class="function" id="JPREGEXFIND"><h2>🧩 10. <code>JPREGEXFIND</code></h2><p><span class="tag">Texte · Expressions régulières</span></p>
+<h3>Syntaxe</h3><pre><code>JPREGEXFIND(textvalue; pattern; occurrence; caseSensitive)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>textvalue</strong>: Texte dans lequel rechercher.</li>
+<li><strong>pattern</strong>: Expression régulière.</li>
+<li><strong>occurrence</strong>: Numéro de correspondance à rechercher; à partir de 1.</li>
+<li><strong>caseSensitive</strong>: TRUE respecte la casse ; FALSE l&#x27;ignore.</li>
+</ul><h3>Description</h3><p>Renvoie la position; indexée à partir de 1; du début de l&#x27;occurrence demandée. Renvoie 0 si aucune correspondance n&#x27;est trouvée ou en cas d&#x27;erreur.</p><h3>Exemple</h3><pre><code>=JPREGEXFIND(A1; &quot;[0-9]+&quot;; 1; TRUE)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie la position du premier chiffre (ou 0).</code></pre></section>
+<section class="function" id="JPTRANSPOSE"><h2>🧩 11. <code>JPTRANSPOSE</code></h2><p><span class="tag">Matrices · Réorganisation</span></p>
+<h3>Syntaxe</h3><pre><code>JPTRANSPOSE(array)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice à transposer.</li>
+</ul><h3>Description</h3><p>Inverse les lignes et les colonnes. Les lignes de longueur inégale sont complétées par des chaînes vides avant la transposition.</p><h3>Exemple</h3><pre><code>=JPTRANSPOSE(A1:C3)</code></pre><h3>Comportement / résultat</h3><pre><code>La première colonne devient la première ligne, etc.</code></pre></section>
+<section class="function" id="JPFILTER"><h2>🧩 12. <code>JPFILTER</code></h2><p><span class="tag">Matrices · Filtrage</span></p>
+<h3>Syntaxe</h3><pre><code>JPFILTER(array; include; ifEmpty)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice à filtrer.</li>
+<li><strong>include</strong>: Matrice de critères ; le premier élément de chaque ligne est utilisé comme indicateur.</li>
+<li><strong>ifEmpty</strong>: Valeur renvoyée dans une matrice 1×1 si aucune ligne n&#x27;est conservée ou si une entrée est vide.</li>
+</ul><h3>Description</h3><p>Filtre les lignes de la matrice. Pour chaque ligne; seul le premier élément de la ligne correspondante de include détermine si elle est conservée (conversion booléenne Python). Si include est plus court que array; le traitement s&#x27;arrête à sa dernière ligne. Renvoie ifEmpty si aucune ligne n&#x27;est retenue.</p><h3>Exemple</h3><pre><code>=JPFILTER(A2:C6; D2:D6; &quot;Aucun résultat&quot;)</code></pre><h3>Comportement / résultat</h3><pre><code>Conserve les lignes dont la cellule correspondante de la colonne D est évaluée comme vraie.</code></pre></section>
+<section class="function" id="JPSORT"><h2>🧩 13. <code>JPSORT</code></h2><p><span class="tag">Matrices · Tri</span></p>
+<h3>Syntaxe</h3><pre><code>JPSORT(array; sortIndex; sortOrder; byCol)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice à trier.</li>
+<li><strong>sortIndex</strong>: Numéro de colonne (ou de ligne si byCol=TRUE); à partir de 1.</li>
+<li><strong>sortOrder</strong>: Valeur négative pour l&#x27;ordre décroissant ; sinon croissant.</li>
+<li><strong>byCol</strong>: TRUE pour trier les colonnes ; FALSE pour trier les lignes.</li>
+</ul><h3>Description</h3><p>Trie les lignes selon la colonne indiquée; ou les colonnes selon la ligne indiquée lorsque byCol=TRUE. Les indices commencent à 1. sortOrder négatif trie dans l&#x27;ordre inverse ; toute autre valeur trie dans l&#x27;ordre croissant. Les clés sont ordonnées par type : valeurs None; nombres; puis texte (sans distinction de casse).</p><h3>Exemple</h3><pre><code>=JPSORT(A2:C6; 2; 1; FALSE)</code></pre><h3>Comportement / résultat</h3><pre><code>Trie les lignes selon la deuxième colonne, par ordre croissant.</code></pre></section>
+<section class="function" id="JPSORTBY"><h2>🧩 14. <code>JPSORTBY</code></h2><p><span class="tag">Matrices · Tri</span></p>
+<h3>Syntaxe</h3><pre><code>JPSORTBY(array; byArray; sortOrder)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice dont les lignes doivent être triées.</li>
+<li><strong>byArray</strong>: Matrice de clés ; le premier élément de chaque ligne est utilisé.</li>
+<li><strong>sortOrder</strong>: Valeur négative pour l&#x27;ordre décroissant ; sinon croissant.</li>
+</ul><h3>Description</h3><p>Trie les lignes de array selon une clé externe. La première colonne de byArray fournit une clé par ligne. Si le nombre de clés ne correspond pas au nombre de lignes; la matrice d&#x27;origine est renvoyée (rectangulaire).</p><h3>Exemple</h3><pre><code>=JPSORTBY(A2:C6; D2:D6; 1)</code></pre><h3>Comportement / résultat</h3><pre><code>Trie A2:C6 selon les clés de D2:D6.</code></pre></section>
+<section class="function" id="JPVSTACK"><h2>🧩 15. <code>JPVSTACK</code></h2><p><span class="tag">Matrices · Assemblage</span></p>
+<h3>Syntaxe</h3><pre><code>JPVSTACK(arrays)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>arrays</strong>: Ensemble de matrices à empiler verticalement.</li>
+</ul><h3>Description</h3><p>Empile verticalement les matrices reçues. Les lignes sont complétées par des chaînes vides pour que toutes aient la largeur maximale.</p><h3>Exemple</h3><pre><code>=JPVSTACK(A1:B2; D1:E3)</code></pre><h3>Comportement / résultat</h3><pre><code>Place la deuxième matrice sous la première.</code></pre></section>
+<section class="function" id="JPHSTACK"><h2>🧩 16. <code>JPHSTACK</code></h2><p><span class="tag">Matrices · Assemblage</span></p>
+<h3>Syntaxe</h3><pre><code>JPHSTACK(arrays)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>arrays</strong>: Ensemble de matrices à assembler côte à côte.</li>
+</ul><h3>Description</h3><p>Assemble les matrices horizontalement. Si une matrice possède moins de lignes que la plus grande; des cellules vides sont ajoutées à sa place pour les lignes manquantes.</p><h3>Exemple</h3><pre><code>=JPHSTACK(A1:B3; D1:E2)</code></pre><h3>Comportement / résultat</h3><pre><code>Place la deuxième matrice à droite de la première.</code></pre></section>
+<section class="function" id="JPEXPAND"><h2>🧩 17. <code>JPEXPAND</code></h2><p><span class="tag">Matrices · Extension</span></p>
+<h3>Syntaxe</h3><pre><code>JPEXPAND(array; rows; cols; padWith)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice à agrandir.</li>
+<li><strong>rows</strong>: Nombre minimal de lignes souhaité.</li>
+<li><strong>cols</strong>: Nombre minimal de colonnes souhaité.</li>
+<li><strong>padWith</strong>: Valeur utilisée pour remplir les nouvelles cellules.</li>
+</ul><h3>Description</h3><p>Agrandit la matrice au minimum jusqu&#x27;au nombre de lignes et de colonnes demandé. Les dimensions existantes ne sont jamais réduites. Les nouvelles cellules sont remplies avec padWith. Une dimension négative renvoie une matrice 1×1 contenant padWith.</p><h3>Exemple</h3><pre><code>=JPEXPAND(A1:B2; 4; 3; 0)</code></pre><h3>Comportement / résultat</h3><pre><code>Garantit au moins 4 lignes et 3 colonnes, en remplissant les nouvelles cellules avec 0.</code></pre></section>
+<section class="function" id="JPTAKE"><h2>🧩 18. <code>JPTAKE</code></h2><p><span class="tag">Matrices · Extraction</span></p>
+<h3>Syntaxe</h3><pre><code>JPTAKE(array; rows; cols)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice source.</li>
+<li><strong>rows</strong>: Nombre de lignes à conserver : positif depuis le début; négatif depuis la fin; zéro pour toutes.</li>
+<li><strong>cols</strong>: Nombre de colonnes à conserver : positif depuis le début; négatif depuis la fin; zéro pour toutes.</li>
+</ul><h3>Description</h3><p>Extrait des lignes et des colonnes. Une valeur positive conserve les premières lignes/colonnes ; une valeur négative conserve les dernières ; zéro conserve toute la dimension. La matrice est renvoyée sous forme rectangulaire.</p><h3>Exemple</h3><pre><code>=JPTAKE(A1:D10; 3; -2)</code></pre><h3>Comportement / résultat</h3><pre><code>Conserve les trois premières lignes et les deux dernières colonnes.</code></pre></section>
+<section class="function" id="JPDROP"><h2>🧩 19. <code>JPDROP</code></h2><p><span class="tag">Matrices · Extraction</span></p>
+<h3>Syntaxe</h3><pre><code>JPDROP(array; rows; cols)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice source.</li>
+<li><strong>rows</strong>: Nombre de lignes à supprimer : positif depuis le début; négatif depuis la fin.</li>
+<li><strong>cols</strong>: Nombre de colonnes à supprimer : positif depuis le début; négatif depuis la fin.</li>
+</ul><h3>Description</h3><p>Supprime des lignes et des colonnes. Une valeur positive supprime depuis le début ; une valeur négative supprime depuis la fin ; zéro ne supprime rien.</p><h3>Exemple</h3><pre><code>=JPDROP(A1:D10; 2; 1)</code></pre><h3>Comportement / résultat</h3><pre><code>Supprime les deux premières lignes et la première colonne.</code></pre></section>
+<section class="function" id="JPCOLS"><h2>🧩 20. <code>JPCOLS</code></h2><p><span class="tag">Matrices · Sélection</span></p>
+<h3>Syntaxe</h3><pre><code>JPCOLS(array; colNumbers)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice source.</li>
+<li><strong>colNumbers</strong>: Numéros de colonnes à extraire; à partir de 1.</li>
+</ul><h3>Description</h3><p>Sélectionne les colonnes dont les numéros sont fournis. La numérotation commence à 1. Les indices peuvent être transmis sous forme scalaire ou de matrice/liste. Un indice hors limites produit une cellule vide à cette position.</p><h3>Exemple</h3><pre><code>=JPCOLS(A1:D5; {1;3;4})</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie les colonnes 1, 3 et 4 dans cet ordre.</code></pre></section>
+<section class="function" id="JPROWS"><h2>🧩 21. <code>JPROWS</code></h2><p><span class="tag">Matrices · Sélection</span></p>
+<h3>Syntaxe</h3><pre><code>JPROWS(array; rowNumbers)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice source.</li>
+<li><strong>rowNumbers</strong>: Numéros de lignes à extraire; à partir de 1.</li>
+</ul><h3>Description</h3><p>Sélectionne les lignes dans l&#x27;ordre des numéros fournis. La numérotation commence à 1. Les indices hors limites sont ignorés.</p><h3>Exemple</h3><pre><code>=JPROWS(A1:D10; {3;1;5})</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie les lignes 3, 1 puis 5.</code></pre></section>
+<section class="function" id="JPTOCOL"><h2>🧩 22. <code>JPTOCOL</code></h2><p><span class="tag">Matrices · Conversion</span></p>
+<h3>Syntaxe</h3><pre><code>JPTOCOL(array; ignore; scanByColumn)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice à convertir.</li>
+<li><strong>ignore</strong>: 0 : tout conserver ; 1 : ignorer les vides ; 2 : ignorer les erreurs (non détectées explicitement par le code) ; 3 : vides et erreurs.</li>
+<li><strong>scanByColumn</strong>: TRUE pour parcourir colonne par colonne ; FALSE pour parcourir ligne par ligne.</li>
+</ul><h3>Description</h3><p>Convertit la matrice en une colonne. Par défaut; parcourt ligne par ligne. scanByColumn=TRUE parcourt colonne par colonne. ignore=1 ou 3 retire les valeurs None et les chaînes vides ; les modes 2 et 3 sont annoncés pour les erreurs; mais le code ne comporte pas de détection effective des cellules d&#x27;erreur.</p><h3>Exemple</h3><pre><code>=JPTOCOL(A1:C3; 1; FALSE)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie les valeurs non vides dans une colonne, ligne par ligne.</code></pre></section>
+<section class="function" id="JPTOROW"><h2>🧩 23. <code>JPTOROW</code></h2><p><span class="tag">Matrices · Conversion</span></p>
+<h3>Syntaxe</h3><pre><code>JPTOROW(array; ignore; scanByColumn)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice à convertir.</li>
+<li><strong>ignore</strong>: 0 : tout conserver ; 1 : ignorer les vides ; 2 : ignorer les erreurs (sans détection explicite) ; 3 : vides et erreurs.</li>
+<li><strong>scanByColumn</strong>: TRUE pour parcourir colonne par colonne.</li>
+</ul><h3>Description</h3><p>Convertit la matrice en une seule ligne. Le parcours est ligne par ligne par défaut; ou colonne par colonne si scanByColumn=TRUE. ignore=1 ou 3 retire les valeurs None et les chaînes vides ; les erreurs ne sont pas détectées explicitement.</p><h3>Exemple</h3><pre><code>=JPTOROW(A1:C3; 0; TRUE)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie toutes les valeurs sur une ligne, en lisant chaque colonne successivement.</code></pre></section>
+<section class="function" id="JPWRAPROWS"><h2>🧩 24. <code>JPWRAPROWS</code></h2><p><span class="tag">Matrices · Réorganisation</span></p>
+<h3>Syntaxe</h3><pre><code>JPWRAPROWS(array; wrapCount; padWith)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice source.</li>
+<li><strong>wrapCount</strong>: Nombre d&#x27;éléments par ligne.</li>
+<li><strong>padWith</strong>: Valeur de remplissage de la dernière ligne.</li>
+</ul><h3>Description</h3><p>Aplati la matrice ligne par ligne puis répartit les valeurs en lignes de wrapCount éléments. La dernière ligne est complétée avec padWith. Si wrapCount est inférieur ou égal à zéro ou si l&#x27;entrée est vide; renvoie une cellule contenant padWith.</p><h3>Exemple</h3><pre><code>=JPWRAPROWS(A1:A7; 3; &quot;-&quot;)</code></pre><h3>Comportement / résultat</h3><pre><code>Répartit les sept valeurs en lignes de trois éléments ; la dernière est complétée par « - ».</code></pre></section>
+<section class="function" id="JPWRAPCOLS"><h2>🧩 25. <code>JPWRAPCOLS</code></h2><p><span class="tag">Matrices · Réorganisation</span></p>
+<h3>Syntaxe</h3><pre><code>JPWRAPCOLS(array; wrapCount; padWith)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice source.</li>
+<li><strong>wrapCount</strong>: Nombre d&#x27;éléments par colonne.</li>
+<li><strong>padWith</strong>: Valeur de remplissage de la dernière colonne.</li>
+</ul><h3>Description</h3><p>Aplati la matrice ligne par ligne puis répartit les valeurs en colonnes de wrapCount éléments. Les colonnes incomplètes sont complétées avec padWith.</p><h3>Exemple</h3><pre><code>=JPWRAPCOLS(A1:A7; 3; &quot;-&quot;)</code></pre><h3>Comportement / résultat</h3><pre><code>Répartit les valeurs en colonnes de trois éléments.</code></pre></section>
+<section class="function" id="JPFLATTEN"><h2>🧩 26. <code>JPFLATTEN</code></h2><p><span class="tag">Matrices · Conversion</span></p>
+<h3>Syntaxe</h3><pre><code>JPFLATTEN(array; byCol)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice source.</li>
+<li><strong>byCol</strong>: TRUE pour parcourir colonne par colonne ; FALSE pour parcourir ligne par ligne.</li>
+</ul><h3>Description</h3><p>Aplatit la matrice en une colonne. byCol=FALSE parcourt ligne par ligne ; byCol=TRUE parcourt colonne par colonne. Les lignes irrégulières sont complétées par des chaînes vides avant le parcours.</p><h3>Exemple</h3><pre><code>=JPFLATTEN(A1:C3; TRUE)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie toutes les cellules dans une colonne, colonne par colonne.</code></pre></section>
+<section class="function" id="JPXLOOKUP"><h2>🧩 27. <code>JPXLOOKUP</code></h2><p><span class="tag">Recherche · Correspondance</span></p>
+<h3>Syntaxe</h3><pre><code>JPXLOOKUP(lookupValue; lookupArray; returnArray; ifNotFound; matchMode; searchMode)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>lookupValue</strong>: Valeur à rechercher.</li>
+<li><strong>lookupArray</strong>: Matrice de recherche; aplatie ligne par ligne.</li>
+<li><strong>returnArray</strong>: Matrice dont la ligne de même indice sera renvoyée.</li>
+<li><strong>ifNotFound</strong>: Valeur renvoyée si aucune correspondance ou si l&#x27;indice n&#x27;existe pas dans returnArray.</li>
+<li><strong>matchMode</strong>: 0 : exact ; -1 : exacte ou valeur immédiatement inférieure au sens de la meilleure candidate ; 1 : exacte ou valeur immédiatement supérieure ; 2 : caractères génériques * et ?.</li>
+<li><strong>searchMode</strong>: 1 : du début à la fin ; -1 : de la fin au début pour les modes exact/générique. Les valeurs 2 et -2 ne réalisent pas de recherche binaire.</li>
+</ul><h3>Description</h3><p>Recherche lookupValue dans la matrice aplatie lookupArray et renvoie la ligne de même indice dans returnArray. La comparaison exacte est insensible à la casse pour les valeurs converties en texte. Les modes approximatifs recherchent la meilleure valeur inférieure ou supérieure parmi les candidats comparables. searchMode=-1 inverse l&#x27;ordre de recherche pour la correspondance exacte/générique ; les modes binaires 2 et -2 ne sont pas implémentés comme recherches binaires dans le code.</p><h3>Exemple</h3><pre><code>=JPXLOOKUP(&quot;Paul&quot;; A2:A10; B2:D10; &quot;Absent&quot;; 0; 1)</code></pre><h3>Comportement / résultat</h3><pre><code>Recherche « Paul » dans A2:A10 et renvoie la ligne correspondante de B2:D10.</code></pre></section>
+<section class="function" id="JPXMATCH"><h2>🧩 28. <code>JPXMATCH</code></h2><p><span class="tag">Recherche · Position</span></p>
+<h3>Syntaxe</h3><pre><code>JPXMATCH(lookupValue; lookupArray; matchMode; searchMode)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>lookupValue</strong>: Valeur à rechercher.</li>
+<li><strong>lookupArray</strong>: Matrice de recherche; aplatie ligne par ligne.</li>
+<li><strong>matchMode</strong>: 0 : exact ; -1 : meilleure valeur inférieure ; 1 : meilleure valeur supérieure ; 2 : caractères génériques * et ?.</li>
+<li><strong>searchMode</strong>: 1 : début vers fin ; -1 : fin vers début pour exact/générique. 2 et -2 ne déclenchent pas de recherche binaire.</li>
+</ul><h3>Description</h3><p>Renvoie la position (à partir de 1) de la valeur recherchée dans la matrice aplatie. Renvoie 0 si aucune correspondance n&#x27;est trouvée. Les modes de correspondance et de recherche sont les mêmes que pour JPXLOOKUP.</p><h3>Exemple</h3><pre><code>=JPXMATCH(&quot;Paul&quot;; A2:A10; 0; 1)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie la position de « Paul » dans la plage aplatie, ou 0.</code></pre></section>
+<section class="function" id="JPCHOOSE"><h2>🧩 29. <code>JPCHOOSE</code></h2><p><span class="tag">Recherche · Sélection</span></p>
+<h3>Syntaxe</h3><pre><code>JPCHOOSE(indexNum; values)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>indexNum</strong>: Indice de la valeur à renvoyer; à partir de 1.</li>
+<li><strong>values</strong>: Séquence de valeurs parmi lesquelles choisir.</li>
+</ul><h3>Description</h3><p>Sélectionne une valeur dans la séquence values. L&#x27;indice commence à 1. Si l&#x27;indice est hors limites; renvoie le texte « Err Index » ; en cas d&#x27;exception; renvoie « Exception ».</p><h3>Exemple</h3><pre><code>=JPCHOOSE(2; A1:C1)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie le deuxième élément de la séquence fournie.</code></pre></section>
+<section class="function" id="JPTEXTBEFORE"><h2>🧩 30. <code>JPTEXTBEFORE</code></h2><p><span class="tag">Texte · Extraction</span></p>
+<h3>Syntaxe</h3><pre><code>JPTEXTBEFORE(textvalue; delimiter; instanceNum; matchMode; matchEnd; ifNotFound)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>textvalue</strong>: Texte source.</li>
+<li><strong>delimiter</strong>: Séparateur littéral recherché.</li>
+<li><strong>instanceNum</strong>: Occurrence : positive depuis le début; négative depuis la fin ; zéro n&#x27;est pas valide.</li>
+<li><strong>matchMode</strong>: 0 : sensible à la casse ; autre valeur : insensible à la casse.</li>
+<li><strong>matchEnd</strong>: TRUE pour considérer la fin du texte comme correspondance si le séparateur est absent.</li>
+<li><strong>ifNotFound</strong>: Valeur renvoyée si le séparateur ou l&#x27;occurrence n&#x27;existe pas; ou en cas d&#x27;erreur.</li>
+</ul><h3>Description</h3><p>Renvoie la partie du texte située avant l&#x27;occurrence demandée du séparateur. instanceNum positif compte depuis le début ; négatif depuis la fin ; zéro renvoie ifNotFound. matchMode=0 respecte la casse ; toute autre valeur ignore la casse. Si matchEnd=TRUE et qu&#x27;aucun séparateur n&#x27;est trouvé; renvoie le texte entier.</p><h3>Exemple</h3><pre><code>=JPTEXTBEFORE(&quot;alpha-beta-gamma&quot;; &quot;-&quot;; -1; 0; FALSE; &quot;N/A&quot;)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie « alpha-beta ».</code></pre></section>
+<section class="function" id="JPTEXTAFTER"><h2>🧩 31. <code>JPTEXTAFTER</code></h2><p><span class="tag">Texte · Extraction</span></p>
+<h3>Syntaxe</h3><pre><code>JPTEXTAFTER(textvalue; delimiter; instanceNum; matchMode; matchEnd; ifNotFound)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>textvalue</strong>: Texte source.</li>
+<li><strong>delimiter</strong>: Séparateur littéral recherché.</li>
+<li><strong>instanceNum</strong>: Occurrence : positive depuis le début; négative depuis la fin ; zéro n&#x27;est pas valide.</li>
+<li><strong>matchMode</strong>: 0 : sensible à la casse ; autre valeur : insensible à la casse.</li>
+<li><strong>matchEnd</strong>: TRUE pour activer le comportement particulier si le séparateur est absent.</li>
+<li><strong>ifNotFound</strong>: Valeur renvoyée si le séparateur ou l&#x27;occurrence n&#x27;existe pas; ou en cas d&#x27;erreur.</li>
+</ul><h3>Description</h3><p>Renvoie la partie du texte située après l&#x27;occurrence demandée du séparateur. instanceNum positif compte depuis le début ; négatif depuis la fin ; zéro renvoie ifNotFound. matchMode=0 respecte la casse ; toute autre valeur ignore la casse. Si matchEnd=TRUE et qu&#x27;aucun séparateur n&#x27;est trouvé; renvoie une chaîne vide.</p><h3>Exemple</h3><pre><code>=JPTEXTAFTER(&quot;alpha-beta-gamma&quot;; &quot;-&quot;; -1; 0; FALSE; &quot;N/A&quot;)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie « gamma ».</code></pre></section>
+<section class="function" id="JPCONCAT"><h2>🧩 32. <code>JPCONCAT</code></h2><p><span class="tag">Texte · Concaténation</span></p>
+<h3>Syntaxe</h3><pre><code>JPCONCAT(array)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice de valeurs à concaténer.</li>
+</ul><h3>Description</h3><p>Concatène toutes les valeurs de la matrice; ligne par ligne; sans ajouter de séparateur. Les valeurs None sont ignorées.</p><h3>Exemple</h3><pre><code>=JPCONCAT(A1:C2)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie une seule chaîne contenant les valeurs successives.</code></pre></section>
+<section class="function" id="JPARRAYTOTEXT"><h2>🧩 33. <code>JPARRAYTOTEXT</code></h2><p><span class="tag">Texte · Conversion</span></p>
+<h3>Syntaxe</h3><pre><code>JPARRAYTOTEXT(array; format)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice à convertir.</li>
+<li><strong>format</strong>: 0 : format simplifié ; 1 : format entre accolades avec valeurs entre guillemets.</li>
+</ul><h3>Description</h3><p>Convertit une matrice en texte. format=0 produit une représentation simplifiée : les colonnes sont séparées par des virgules et les lignes par des points-virgules. format=1 ajoute des accolades; entoure chaque valeur de guillemets et double les guillemets internes.</p><h3>Exemple</h3><pre><code>=JPARRAYTOTEXT(A1:B2; 1)</code></pre><h3>Comportement / résultat</h3><pre><code>Produit une chaîne de type {&quot;A&quot;,&quot;B&quot;;&quot;C&quot;,&quot;D&quot;}.</code></pre></section>
+<section class="function" id="JPMAP"><h2>🧩 34. <code>JPMAP</code></h2><p><span class="tag">Calcul matriciel · Expressions</span></p>
+<h3>Syntaxe</h3><pre><code>JPMAP(array; expression)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>array</strong>: Matrice à traiter.</li>
+<li><strong>expression</strong>: Expression Python limitée aux opérations et fonctions autorisées ; x désigne l&#x27;élément courant.</li>
+</ul><h3>Description</h3><p>Évalue une expression séparément pour chaque élément de la matrice et conserve sa forme. La variable x représente la valeur courante. Une erreur d&#x27;évaluation pour un élément produit une chaîne vide à cet emplacement.</p><h3>Exemple</h3><pre><code>=JPMAP(A1:C3; &quot;x * 2&quot;)</code></pre><h3>Comportement / résultat</h3><pre><code>Multiplie chaque cellule par 2.</code></pre></section>
+<section class="function" id="JPREDUCE"><h2>🧩 35. <code>JPREDUCE</code></h2><p><span class="tag">Calcul matriciel · Agrégation</span></p>
+<h3>Syntaxe</h3><pre><code>JPREDUCE(initialValue; array; expression)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>initialValue</strong>: Valeur initiale de l&#x27;accumulateur.</li>
+<li><strong>array</strong>: Matrice dont les éléments sont parcourus ligne par ligne.</li>
+<li><strong>expression</strong>: Expression évaluée à chaque étape ; variables acc et x disponibles.</li>
+</ul><h3>Description</h3><p>Parcourt les valeurs de la matrice ligne par ligne et met à jour un accumulateur. Les variables disponibles sont acc (valeur accumulée) et x (élément courant). Renvoie l&#x27;accumulateur final dans une matrice 1×1 ; une erreur renvoie une cellule vide.</p><h3>Exemple</h3><pre><code>=JPREDUCE(0; A1:A5; &quot;acc + x&quot;)</code></pre><h3>Comportement / résultat</h3><pre><code>Calcule la somme des valeurs de A1:A5.</code></pre></section>
+<section class="function" id="JPSCAN"><h2>🧩 36. <code>JPSCAN</code></h2><p><span class="tag">Calcul matriciel · Cumul intermédiaire</span></p>
+<h3>Syntaxe</h3><pre><code>JPSCAN(initialValue; array; expression)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>initialValue</strong>: Valeur initiale de l&#x27;accumulateur.</li>
+<li><strong>array</strong>: Matrice à parcourir.</li>
+<li><strong>expression</strong>: Expression évaluée à chaque étape ; acc et x sont disponibles.</li>
+</ul><h3>Description</h3><p>Effectue le même cumul que JPREDUCE; mais renvoie chaque valeur intermédiaire en conservant la forme de la matrice d&#x27;origine. Les variables disponibles sont acc et x. En cas d&#x27;erreur; renvoie une matrice 1×1 vide.</p><h3>Exemple</h3><pre><code>=JPSCAN(0; A1:A5; &quot;acc + x&quot;)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie les sommes cumulées après chaque élément.</code></pre></section>
+<section class="function" id="JPMAKEARRAY"><h2>🧩 37. <code>JPMAKEARRAY</code></h2><p><span class="tag">Calcul matriciel · Génération</span></p>
+<h3>Syntaxe</h3><pre><code>JPMAKEARRAY(rows; cols; expression)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>rows</strong>: Nombre de lignes; strictement positif.</li>
+<li><strong>cols</strong>: Nombre de colonnes; strictement positif.</li>
+<li><strong>expression</strong>: Expression évaluée pour chaque cellule ; variables row et col disponibles; numérotées à partir de 1.</li>
+</ul><h3>Description</h3><p>Construit une matrice en évaluant une expression pour chaque couple de coordonnées. row et col commencent à 1. Les dimensions doivent être positives et le nombre total de cellules ne doit pas dépasser 100 000 ; sinon; renvoie une matrice vide (ou une matrice 1×1 vide si la limite est dépassée).</p><h3>Exemple</h3><pre><code>=JPMAKEARRAY(3; 4; &quot;row * col&quot;)</code></pre><h3>Comportement / résultat</h3><pre><code>Produit une matrice 3×4 contenant le produit du numéro de ligne par le numéro de colonne.</code></pre></section>
+<section class="function" id="JPISOMITTED"><h2>🧩 38. <code>JPISOMITTED</code></h2><p><span class="tag">Arguments · Contrôle</span></p>
+<h3>Syntaxe</h3><pre><code>JPISOMITTED(argumentValue; isProvided)</code></pre><h3>Paramètres</h3><ul>
+<li><strong>argumentValue</strong>: Valeur de l&#x27;argument concerné ; n&#x27;est pas inspectée par l&#x27;implémentation.</li>
+<li><strong>isProvided</strong>: Indicateur booléen : FALSE signifie que l&#x27;argument est considéré comme omis.</li>
+</ul><h3>Description</h3><p>Renvoie TRUE lorsque isProvided est faux; et FALSE lorsqu&#x27;il est vrai. Le code ne teste pas directement argumentValue : ce second paramètre est conservé dans la signature UNO mais seul isProvided détermine le résultat.</p><h3>Exemple</h3><pre><code>=JPISOMITTED(A1; FALSE)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie TRUE, car isProvided vaut FALSE.</code></pre></section>
+<p class="small">Fin de la documentation — fonctions décrites selon le code source fourni.</p></body></html>
