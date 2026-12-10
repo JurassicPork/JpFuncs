@@ -27,29 +27,28 @@ Some functions exist in the recent versions of LibreOffice ( ex : SEQUENCE, UNIQ
 🧩 Example `JPMAP`
 --------------
 
-Array calculation · Expressions
+Combinatorics · Arrays
 
 ### Syntax
 
-    JPMAP(array, expression)
+    JPPERMUTE(range, mode, size, repeat)
 
 ### Parameters
 
-*   **array**: Array to process.
-*   **expression**: Python expression limited to the permitted operations and functions; x is the current element.
+*   **range**: Source range or array, flattened before processing.
+*   **mode**: "C" for combinations or "P" for arrangements/permutations.
+*   **size**: Number of elements in each result.
+*   **repeat**: TRUE allows elements to repeat.
 
 ### Description
 
-Evaluates an expression for each array element and preserves the array shape. The variable x represents the current value. An evaluation error for an element produces an empty string at that position.
+Flattens the source array and excludes empty-string or None cells, then generates combinations or arrangements. mode="C" generates combinations; mode="P" generates permutations/arrangements. repeat enables repetition. size sets the length of each result.
 
 ### Example
 
-    =JPMAP(A1:C3, "x * 2")
+    =JPPERMUTE(A1:A4, "C", 2, FALSE)
 
 ### Behavior / result
 
-    Multiplie  each Cell by 2
-
-
-    Return TRUE, because isProvided value is FALSE.
+  Produces combinations of 2 elements among non-empty values.
 
