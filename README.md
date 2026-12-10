@@ -52,3 +52,7 @@ Flattens the source array and excludes empty-string or None cells, then generate
 
   Produces combinations of 2 elements among non-empty values.
 
+==================================================================
+
+The documentation of all the functions is in the [WIKI](https://github.com/JurassicPork/JpFuncs/wiki/JpFuncs-Documentation)
+
