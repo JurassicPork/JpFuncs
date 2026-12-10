@@ -22,9 +22,9 @@ This documentation is based on the supplied Python implementation (JpFuncs.py). 
 [`JPREDUCE`]  [`JPSCAN`]   [`JPMAKEARRAY`]
 
 Some functions exist in the recent versions of LibreOffice ( ex : SEQUENCE, UNIQUE ... ) but not in OpenOffice or old versions of LibreOffice.
- MAP is one of the function that doesn't exist , then there is JPMAP : 
+ JPPERMUTE is one of the function that doesn't exist : 
 
-🧩 Example `JPMAP`
+🧩 `JPPERMUTE`
 --------------
 
 Combinatorics · Arrays
