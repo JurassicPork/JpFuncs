@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data
+ xmlns:oor="http://openoffice.org/2001/registry"
+ xmlns:xs="http://www.w3.org/2001/XMLSchema"
+ oor:name="Addons"
+ oor:package="org.openoffice.Office">
+
+ <node oor:name="AddonUI">
+  <node oor:name="OfficeToolBar">
+
+   <node oor:name="com.jurassic.pork.XJpFuncs.toolbar"
+         oor:op="replace">
+
+    <node oor:name="item1" oor:op="replace">
+     <prop oor:name="URL" oor:type="xs:string">
+      <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$simuler_villes_dates?language=Python&amp;location=user:uno_packages</value>
+     </prop>
+     <prop oor:name="Title" oor:type="xs:string">
+      <value>Simuler Saisie</value>
+     </prop>
+     <prop oor:name="Context" oor:type="xs:string">
+      <value>com.sun.star.sheet.SpreadsheetDocument</value>
+     </prop>
+    </node>
+
+    <node oor:name="item2" oor:op="replace">
+     <prop oor:name="URL" oor:type="xs:string">
+      <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$recreate_formulas?language=Python&amp;location=user:uno_packages</value>
+     </prop>
+     <prop oor:name="Title" oor:type="xs:string">
+      <value>Recréer Formules matricielles</value>
+     </prop>
+     <prop oor:name="Context" oor:type="xs:string">
+      <value>com.sun.star.sheet.SpreadsheetDocument</value>
+     </prop>
+    </node>
+
+   </node>
+  </node>
+ </node>
+</oor:component-data>
