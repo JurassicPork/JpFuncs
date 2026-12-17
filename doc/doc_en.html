@@ -216,16 +216,36 @@ nav a{color:#1f3b57;text-decoration:none}nav a:hover{text-decoration:underline}
 <li><strong>array</strong>: Source array.</li>
 <li><strong>byCol</strong>: TRUE to scan column by column; FALSE to scan row by row.</li>
 </ul><h3>Description</h3><p>Flattens the array into a single column. byCol=FALSE scans row by row; byCol=TRUE scans column by column. Uneven rows are padded with empty strings before scanning.</p><h3>Example</h3><pre><code>=JPFLATTEN(A1:C3, TRUE)</code></pre><h3>Behavior / result</h3><pre><code>Renvoie toutes les cellules dans une colonne, colonne par colonne.</code></pre></section>
-<section class="function" id="JPXLOOKUP"><h2>🧩 27. <code>JPXLOOKUP</code></h2><p><span class="tag">Lookup · Matching</span></p>
-<h3>Syntax</h3><pre><code>JPXLOOKUP(lookupValue, lookupArray, returnArray, ifNotFound, matchMode, searchMode)</code></pre><h3>Parameters</h3><ul>
-<li><strong>lookupValue</strong>: Value to look up.</li>
-<li><strong>lookupArray</strong>: Lookup array, flattened row by row.</li>
-<li><strong>returnArray</strong>: Array whose same-index row is returned.</li>
-<li><strong>ifNotFound</strong>: Value returned if no match is found or the index is absent from returnArray.</li>
-<li><strong>matchMode</strong>: 0: exact; -1: exact or best lower candidate; 1: exact or best higher candidate; 2: wildcard characters * and ?.</li>
-<li><strong>searchMode</strong>: 1: first to last; -1: last to first for exact/wildcard modes. Values 2 and -2 do not perform binary search.</li>
-</ul><h3>Description</h3><p>Looks up lookupValue in the flattened lookupArray and returns the same-index row from returnArray. Exact text comparison is case-insensitive. Approximate modes choose the best lower or higher comparable candidate. searchMode=-1 reverses the scan for exact/wildcard matching; binary modes 2 and -2 are not implemented as binary searches in the code.</p><h3>Example</h3><pre><code>=JPXLOOKUP(&quot;Paul&quot;, A2:A10, B2:D10, &quot;Absent&quot;, 0, 1)</code></pre><h3>Behavior / result</h3><pre><code>Recherche « Paul » dans A2:A10 et renvoie la ligne correspondante de B2:D10.</code></pre></section>
-<section class="function" id="JPXMATCH"><h2>🧩 28. <code>JPXMATCH</code></h2><p><span class="tag">Lookup · Position</span></p>
+<section class="function" id="JPXLOOKUP">
+  <h2>🧩 27. <code>JPXLOOKUP</code></h2>
+  <p><span class="tag">Lookup · Matching</span></p>
+
+  <h3>Syntax</h3>
+  <pre><code>JPXLOOKUP(lookupValue; lookupArray; returnArray; ifNotFound; matchMode; searchMode; allResults; orientation)</code></pre>
+
+  <h3>Parameters</h3>
+  <ul>
+    <li><strong>lookupValue</strong>: Value to look up.</li>
+    <li><strong>lookupArray</strong>: Lookup array, flattened row by row.</li>
+    <li><strong>returnArray</strong>: Array whose matching row(s) will be returned.</li>
+    <li><strong>ifNotFound</strong>: Value returned if no match is found or if the index does not exist in <code>returnArray</code>.</li>
+    <li><strong>matchMode</strong>: 0: exact match; -1: exact or best lower candidate; 1: exact or best higher candidate; 2: wildcard characters <code>*</code> and <code>?</code>.</li>
+    <li><strong>searchMode</strong>: 1: first to last; -1: last to first for exact/wildcard modes. Values 2 and -2 do not perform binary search.</li>
+    <li><strong>allResults</strong>: <code>0</code> / <code>FALSE</code>: return only the first result; <code>1</code> / <code>TRUE</code>: return all matching results.</li>
+    <li><strong>orientation</strong>: <code>"V"</code>: results stacked vertically (one row per result); <code>"H"</code>: results laid out horizontally on a single row.</li>
+  </ul>
+
+  <h3>Description</h3>
+  <p>Looks up <code>lookupValue</code> in the flattened <code>lookupArray</code> and returns the matching row(s) at the same index in <code>returnArray</code>. Exact text comparison is case-insensitive. Approximate modes choose the best lower or higher comparable candidate. <code>searchMode=-1</code> reverses the scan for exact/wildcard matching; binary modes 2 and -2 are not implemented as binary searches in the code.</p>
+  <p>When <code>allResults</code> is <code>TRUE</code>, all matching results are returned: vertically with <code>"V"</code>, horizontally with <code>"H"</code>.</p>
+
+  <h3>Example</h3>
+  <pre><code>=JPXLOOKUP("Paul"; A2:A10; B2:D10; "Absent"; 0; 1; 0; "V")</code></pre>
+
+  <h3>Behavior / result</h3>
+  <pre><code>Looks up "Paul" in A2:A10 and returns the first matching row from B2:D10.
+With allResults=1 and orientation="H", returns all matching rows flattened onto a single row.</code></pre>
+</section><section class="function" id="JPXMATCH"><h2>🧩 28. <code>JPXMATCH</code></h2><p><span class="tag">Lookup · Position</span></p>
 <h3>Syntax</h3><pre><code>JPXMATCH(lookupValue, lookupArray, matchMode, searchMode)</code></pre><h3>Parameters</h3><ul>
 <li><strong>lookupValue</strong>: Value to look up.</li>
 <li><strong>lookupArray</strong>: Lookup array, flattened row by row.</li>

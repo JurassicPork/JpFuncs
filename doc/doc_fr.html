@@ -216,15 +216,36 @@ nav a{color:#1f3b57;text-decoration:none}nav a:hover{text-decoration:underline}
 <li><strong>array</strong>: Matrice source.</li>
 <li><strong>byCol</strong>: TRUE pour parcourir colonne par colonne ; FALSE pour parcourir ligne par ligne.</li>
 </ul><h3>Description</h3><p>Aplatit la matrice en une colonne. byCol=FALSE parcourt ligne par ligne ; byCol=TRUE parcourt colonne par colonne. Les lignes irrégulières sont complétées par des chaînes vides avant le parcours.</p><h3>Exemple</h3><pre><code>=JPFLATTEN(A1:C3; TRUE)</code></pre><h3>Comportement / résultat</h3><pre><code>Renvoie toutes les cellules dans une colonne, colonne par colonne.</code></pre></section>
-<section class="function" id="JPXLOOKUP"><h2>🧩 27. <code>JPXLOOKUP</code></h2><p><span class="tag">Recherche · Correspondance</span></p>
-<h3>Syntaxe</h3><pre><code>JPXLOOKUP(lookupValue; lookupArray; returnArray; ifNotFound; matchMode; searchMode)</code></pre><h3>Paramètres</h3><ul>
-<li><strong>lookupValue</strong>: Valeur à rechercher.</li>
-<li><strong>lookupArray</strong>: Matrice de recherche; aplatie ligne par ligne.</li>
-<li><strong>returnArray</strong>: Matrice dont la ligne de même indice sera renvoyée.</li>
-<li><strong>ifNotFound</strong>: Valeur renvoyée si aucune correspondance ou si l&#x27;indice n&#x27;existe pas dans returnArray.</li>
-<li><strong>matchMode</strong>: 0 : exact ; -1 : exacte ou valeur immédiatement inférieure au sens de la meilleure candidate ; 1 : exacte ou valeur immédiatement supérieure ; 2 : caractères génériques * et ?.</li>
-<li><strong>searchMode</strong>: 1 : du début à la fin ; -1 : de la fin au début pour les modes exact/générique. Les valeurs 2 et -2 ne réalisent pas de recherche binaire.</li>
-</ul><h3>Description</h3><p>Recherche lookupValue dans la matrice aplatie lookupArray et renvoie la ligne de même indice dans returnArray. La comparaison exacte est insensible à la casse pour les valeurs converties en texte. Les modes approximatifs recherchent la meilleure valeur inférieure ou supérieure parmi les candidats comparables. searchMode=-1 inverse l&#x27;ordre de recherche pour la correspondance exacte/générique ; les modes binaires 2 et -2 ne sont pas implémentés comme recherches binaires dans le code.</p><h3>Exemple</h3><pre><code>=JPXLOOKUP(&quot;Paul&quot;; A2:A10; B2:D10; &quot;Absent&quot;; 0; 1)</code></pre><h3>Comportement / résultat</h3><pre><code>Recherche « Paul » dans A2:A10 et renvoie la ligne correspondante de B2:D10.</code></pre></section>
+<section class="function" id="JPXLOOKUP">
+  <h2>🧩 27. <code>JPXLOOKUP</code></h2>
+  <p><span class="tag">Recherche · Correspondance</span></p>
+
+  <h3>Syntaxe</h3>
+  <pre><code>JPXLOOKUP(lookupValue; lookupArray; returnArray; ifNotFound; matchMode; searchMode; allResults; orientation)</code></pre>
+
+  <h3>Paramètres</h3>
+  <ul>
+    <li><strong>lookupValue</strong> : Valeur à rechercher.</li>
+    <li><strong>lookupArray</strong> : Matrice de recherche, aplatie ligne par ligne.</li>
+    <li><strong>returnArray</strong> : Matrice dont la ou les lignes de même indice seront renvoyées.</li>
+    <li><strong>ifNotFound</strong> : Valeur renvoyée si aucune correspondance n’est trouvée ou si l’indice n’existe pas dans <code>returnArray</code>.</li>
+    <li><strong>matchMode</strong> : 0 : correspondance exacte ; -1 : exacte ou meilleure valeur inférieure ; 1 : exacte ou meilleure valeur supérieure ; 2 : caractères génériques <code>*</code> et <code>?</code>.</li>
+    <li><strong>searchMode</strong> : 1 : du début à la fin ; -1 : de la fin au début pour les modes exact/générique. Les valeurs 2 et -2 ne réalisent pas de recherche binaire.</li>
+    <li><strong>allResults</strong> : <code>0</code> / <code>FAUX</code> : renvoie uniquement le premier résultat ; <code>1</code> / <code>VRAI</code> : renvoie tous les résultats correspondants.</li>
+    <li><strong>orientation</strong> : <code>"V"</code> : résultats empilés verticalement (une ligne par résultat) ; <code>"H"</code> : résultats étalés horizontalement sur une seule ligne.</li>
+  </ul>
+
+  <h3>Description</h3>
+  <p>Recherche <code>lookupValue</code> dans la matrice aplatie <code>lookupArray</code> et renvoie la ou les lignes de même indice dans <code>returnArray</code>. La comparaison exacte est insensible à la casse pour les valeurs converties en texte. Les modes approximatifs recherchent la meilleure valeur inférieure ou supérieure parmi les candidats comparables. <code>searchMode=-1</code> inverse l’ordre de recherche pour la correspondance exacte/générique ; les modes binaires 2 et -2 ne sont pas implémentés comme recherches binaires dans le code.</p>
+  <p>Lorsque <code>allResults</code> vaut <code>VRAI</code>, tous les résultats correspondants sont renvoyés : verticalement avec <code>"V"</code>, horizontalement avec <code>"H"</code>.</p>
+
+  <h3>Exemple</h3>
+  <pre><code>=JPXLOOKUP("Paul"; A2:A10; B2:D10; "Absent"; 0; 1; 0; "V")</code></pre>
+
+  <h3>Comportement / résultat</h3>
+  <pre><code>Recherche « Paul » dans A2:A10 et renvoie la première ligne correspondante de B2:D10.
+Avec allResults=1 et orientation="H", renvoie toutes les lignes correspondantes aplaties sur une seule ligne.</code></pre>
+</section>
 <section class="function" id="JPXMATCH"><h2>🧩 28. <code>JPXMATCH</code></h2><p><span class="tag">Recherche · Position</span></p>
 <h3>Syntaxe</h3><pre><code>JPXMATCH(lookupValue; lookupArray; matchMode; searchMode)</code></pre><h3>Paramètres</h3><ul>
 <li><strong>lookupValue</strong>: Valeur à rechercher.</li>
