@@ -1214,10 +1214,16 @@ def _lookup_match(value, candidates, match_mode=0, search_mode=1):
 
 
 def xlookup_matrix(lookup_value, lookup_array, return_array,
-                   if_not_found="", match_mode=0, search_mode=1):
+                   if_not_found="", match_mode=0, search_mode=1,
+                   all_results=False, orientation="V"):
     """
     Recherche une valeur et renvoie la ligne correspondante
     de la matrice de retour.
+
+    all_results : False = premier match (comportement actuel)
+                  True  = tous les matchs
+    orientation : "V" = résultats empilés verticalement (colonne)
+                  "H" = résultats étalés horizontalement (ligne)
     """
     candidates = _flatten_lookup_array(lookup_array)
     results = _matrix_to_lists(return_array)
@@ -1225,20 +1231,34 @@ def xlookup_matrix(lookup_value, lookup_array, return_array,
     if not candidates or not results:
         return ((if_not_found,),)
 
-    index = _lookup_match(
-        lookup_value,
-        candidates,
-        match_mode,
-        search_mode
-    )
+    match_mode = int(match_mode)
+    search_mode = int(search_mode)
 
-    if index < 0:
+    indexes = list(range(len(candidates)))
+    if search_mode == -1:
+        indexes.reverse()
+
+    matched = []
+
+    for i in indexes:
+        if _lookup_match(lookup_value, [candidates[i]], match_mode, 1) == 0:
+            if i < len(results):
+                matched.append(results[i])
+                if not all_results:
+                    break
+
+    if not matched:
         return ((if_not_found,),)
 
-    if index >= len(results):
-        return ((if_not_found,),)
+    if orientation == "H":
+        # Une seule ligne : on aplatit toutes les lignes matchées
+        flat = []
+        for row in matched:
+            flat.extend(row)
+        return (tuple(flat),)
 
-    return _rectangular_matrix([results[index]])
+    # Orientation verticale : une ligne par match
+    return _rectangular_matrix(matched)
 
 
 def xmatch_position(lookup_value, lookup_array,
@@ -1797,14 +1817,17 @@ class JpFuncsImpl(unohelper.Base, XJpFuncs, XAddIn):
     # ========================================================
 
     def JPXLOOKUP(self, lookupValue, lookupArray, returnArray,
-                  ifNotFound, matchMode, searchMode):
+                  ifNotFound, matchMode, searchMode,
+                  all_results=False, orientation="V"):
         return xlookup_matrix(
             lookupValue,
             lookupArray,
             returnArray,
             ifNotFound,
             int(matchMode),
-            int(searchMode)
+            int(searchMode),
+            all_results,
+            orientation
         )
 
     def JPXMATCH(self, lookupValue, lookupArray,
@@ -2155,9 +2178,11 @@ class JpFuncsImpl(unohelper.Base, XJpFuncs, XAddIn):
         ),
         "JPXLOOKUP": (
             ["Lookup Value", "Lookup Array", "Return Array",
-             "If Not Found", "Match Mode", "Search Mode"],
+             "If Not Found", "Match Mode", "Search Mode",
+             "All results", "Vertical/Horizontal"],
             ["Valeur recherchée", "Matrice de recherche", "Matrice de résultat",
-             "Si introuvable", "Mode de correspondance", "Mode de recherche"]
+             "Si introuvable", "Mode de correspondance", "Mode de recherche",
+             "Tous les résultats","Vertical/Horizontal"]
         ),
         "JPXMATCH": (
             ["Lookup Value", "Lookup Array", "Match Mode", "Search Mode"],

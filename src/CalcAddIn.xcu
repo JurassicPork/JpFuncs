@@ -1235,6 +1235,26 @@
                 <value xml:lang="fr">Sens ou stratégie de recherche</value>
               </prop>
             </node>
+			<node oor:name="allResults" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Result Mode</value>
+                <value xml:lang="fr">Mode du résultat</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">False = one result, True = all results</value>
+                <value xml:lang="fr">Faux = un résultat, Vrai = tous les résultats</value>
+              </prop>
+            </node>
+		    <node oor:name="orientation" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Orientation</value>
+                <value xml:lang="fr">Orientation du résultat</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">Result Orientation (H/V)</value>
+                <value xml:lang="fr">Orientation du résultat (H/V)</value>
+              </prop>
+            </node>
           </node>
         </node>
         <node oor:name="JPXMATCH" oor:op="replace">
