@@ -2305,3 +2305,4 @@ g_ImplementationHelper.addImplementation(
     ("com.sun.star.sheet.AddIn",)
 )
 
+g_exportedScripts = ()

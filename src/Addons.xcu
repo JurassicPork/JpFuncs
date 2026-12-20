@@ -6,36 +6,89 @@
  oor:package="org.openoffice.Office">
 
  <node oor:name="AddonUI">
-  <node oor:name="OfficeToolBar">
+  <node oor:name="OfficeToolbarMerging">
 
-   <node oor:name="com.jurassic.pork.XJpFuncs.toolbar"
+   <node oor:name="com.jurassic.pork.JpFuncs"
          oor:op="replace">
 
-    <node oor:name="item1" oor:op="replace">
-     <prop oor:name="URL" oor:type="xs:string">
-      <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$simuler_villes_dates?language=Python&amp;location=user:uno_packages</value>
+    <node oor:name="T1" oor:op="replace">
+
+     <prop oor:name="MergeToolBar">
+      <value>toolbar</value>
      </prop>
-     <prop oor:name="Title" oor:type="xs:string">
-      <value>Simuler Saisie</value>
+
+     <prop oor:name="MergePoint">
+      <value></value>
      </prop>
-     <prop oor:name="Context" oor:type="xs:string">
+
+     <prop oor:name="MergeCommand">
+      <value>AddAfter</value>
+     </prop>
+
+     <prop oor:name="MergeFallback">
+      <value>AddLast</value>
+     </prop>
+
+     <prop oor:name="MergeContext">
       <value>com.sun.star.sheet.SpreadsheetDocument</value>
      </prop>
-    </node>
 
-    <node oor:name="item2" oor:op="replace">
-     <prop oor:name="URL" oor:type="xs:string">
-      <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$recreate_formulas?language=Python&amp;location=user:uno_packages</value>
-     </prop>
-     <prop oor:name="Title" oor:type="xs:string">
-      <value>Recréer Formules matricielles</value>
-     </prop>
-     <prop oor:name="Context" oor:type="xs:string">
-      <value>com.sun.star.sheet.SpreadsheetDocument</value>
-     </prop>
-    </node>
+     <node oor:name="ToolBarItems">
 
+      <node oor:name="item1" oor:op="replace">
+       <prop oor:name="URL">
+        <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$recreate_formulas?language=Python&amp;location=user:uno_packages</value>
+       </prop>
+       <prop oor:name="Title">
+          <value xml:lang="fr">Rafraîchir les formules</value>
+          <value xml:lang="en">Refresh Formulas</value>
+       </prop>
+      </node>
+
+      <node oor:name="item2" oor:op="replace">
+       <prop oor:name="URL">
+        <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$simuler_saisie?language=Python&amp;location=user:uno_packages</value>
+       </prop>
+       <prop oor:name="Title">
+          <value xml:lang="fr">Simulation Saisie</value>
+          <value xml:lang="en">Simulate Keyboard input</value>
+       </prop>
+      </node>
+
+     </node>
+    </node>
    </node>
   </node>
+
+  <node oor:name="Images">
+   <node oor:name="com.jurassic.pork.JpFuncs.img2" oor:op="replace">
+    <prop oor:name="URL" oor:type="xs:string">
+     <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$recreate_formulas?language=Python&amp;location=user:uno_packages</value>
+    </prop>
+    <node oor:name="UserDefinedImages">
+     <prop oor:name="ImageSmallURL">
+      <value>%origin%/images/lc_calculate.png</value>
+     </prop>
+     <prop oor:name="ImageBigURL">
+      <value>%origin%/images/lc_calculate.png</value>
+     </prop>
+    </node>
+   </node>
+
+   <node oor:name="com.jurassic.pork.JpFuncs.img3" oor:op="replace">
+    <prop oor:name="URL" oor:type="xs:string">
+     <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$simuler_saisie?language=Python&amp;location=user:uno_packages</value>
+    </prop>
+    <node oor:name="UserDefinedImages">
+     <prop oor:name="ImageSmallURL">
+      <value>%origin%/images/lc_autoredactdoc.png</value>
+     </prop>
+     <prop oor:name="ImageBigURL">
+      <value>%origin%/images/lc_autoredactdoc.png</value>
+     </prop>
+    </node>
+   </node>
+  </node>
+
  </node>
 </oor:component-data>

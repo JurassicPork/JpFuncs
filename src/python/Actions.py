@@ -4,117 +4,217 @@ from __future__ import unicode_literals
 
 import time
 import uno
+import re
+from datetime import datetime
 from com.sun.star.beans import PropertyValue as pv
+# Pré-filtre : nombre/slash/nombre/slash/nombre → très probablement une date
+DATE_LIKE = re.compile(r'^\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}$')
 
 def recreate_formulas(*args):
     doc = XSCRIPTCONTEXT.getDocument()
-    frame = doc.CurrentController.Frame
-    disp = XSCRIPTCONTEXT.ctx.ServiceManager.createInstance(
-        "com.sun.star.frame.DispatchHelper")
     sheet = doc.CurrentController.ActiveSheet
     ranges = sheet.queryContentCells(16)
-
     formules = []
-    for r in ranges:
-        if r.ArrayFormula != "":
-            adresse = r.getCellByPosition(0, 0).AbsoluteName
-            formule = r.ArrayFormula
-            if formule.startswith("{") and formule.endswith("}"):
-                formule = formule[1:-1]
-            formules.append((adresse, formule))
-
-    for r in ranges:
+    vus = set()
+    # getCells() s'appelle sur ranges (XSheetCellRanges), pas sur une plage unique
+    cells_enum = ranges.getCells().createEnumeration()
+    while cells_enum.hasMoreElements():
+        cell = cells_enum.nextElement()
+        # Développer jusqu'à la matrice complète
+        cursor = sheet.createCursorByRange(cell)
+        cursor.collapseToCurrentArray()
+        formule = cursor.getArrayFormula()
+        if formule == "":
+            continue
+        addr = cursor.getRangeAddress()
+        cle = (addr.Sheet, addr.StartColumn, addr.StartRow)
+        if cle in vus:
+            continue
+        vus.add(cle)
+        if formule.startswith("{") and formule.endswith("}"):
+            formule = formule[1:-1]
+        oCell = sheet.getCellByPosition(addr.StartColumn, addr.StartRow)
+        formules.append((oCell, formule))
+    # Suppression des anciennes matrices
+    for i in range(ranges.getCount()):
+        r = ranges.getByIndex(i)
         if r.ArrayFormula != "":
             r.clearContents(16)
+    # Reconstruction
+    for oCell, formule in formules:
+        set_array_formula(oCell, formule)
 
-    for adresse, formule in formules:
-        arg = pv(Name="ToPoint", Value=adresse)
-        disp.executeDispatch(frame, ".uno:GoToCell", "", 0, (arg,))
-        arg = pv(Name="Formula", Value=formule)
-        disp.executeDispatch(frame, ".uno:InsertMatrix", "", 0, (arg,))
+def set_array_formula(oRange, arrayFormula):
+    """
+    Insère une formule matricielle dans une plage Calc.
+    Retourne la plage matricielle effectivement créée.
+    Compatible avec LibreOffice / Apache OpenOffice.
+    """
+    oDoc = oRange.Spreadsheet.DrawPage.Forms.Parent
+    oController = oDoc.CurrentController
+    # Sauvegarde de la sélection initiale
+    selection_old = oController.Selection
+    oCell = oRange.getCellByPosition(0, 0)
+    try:
+        # Suppression de l'ancienne formule matricielle
+        if oCell.getArrayFormula() != "":
+            oCur = oCell.Spreadsheet.createCursorByRange(oCell)
+            oCur.collapseToCurrentArray()
+            oCur.setArrayFormula("")
+        # Conversion de la formule en syntaxe locale
+        formula = arrayFormula
+        if not formula.startswith("="):
+            formula = "=" + formula
+        oCell.setFormula(formula)
+        localFormula = oCell.FormulaLocal
+        # Création du Dispatcher
+        oDisp = XSCRIPTCONTEXT.ctx.ServiceManager.createInstance(
+            "com.sun.star.frame.DispatchHelper" )
+        # Positionnement sur la cellule de départ
+        prop = pv()
+        prop.Name = "ToPoint"
+        prop.Value = oCell.AbsoluteName.split(".")[-1]
+        oDisp.executeDispatch( oController.Frame, ".uno:GoToCell", "", 0, (prop,) )
+        # Insertion de la formule matricielle
+        prop = pv()
+        prop.Name = "Formula"
+        prop.Value = localFormula
+        oDisp.executeDispatch( oController.Frame, ".uno:InsertMatrix", "", 0, (prop,) )
+        # Récupération de la plage matricielle créée
+        oCur = oCell.Spreadsheet.createCursorByRange(oCell)
+        oCur.collapseToCurrentArray()
+        return oCur
+    finally:
+        # Restauration de la sélection initiale
+        oController.select(selection_old)
 
-
-def simuler_villes_dates(*args):
+def simuler_saisie(*args):
 
     doc = XSCRIPTCONTEXT.getDocument()
+    # Mémoriser l'état initial du calcul automatique
+    calcul_auto = doc.isAutomaticCalculationEnabled()
+    # Vérification de l'existence des trois plages nommées
+    noms_requis = ["plage_simu", "colDépart", "délaiCar"]
+
+    noms = doc.NamedRanges
+
+    for nom in noms_requis:
+        if not noms.hasByName(nom):
+            return
+
+    # Lecture des paramètres
+    plage_source = noms.getByName("plage_simu").getReferredCells()
+    cellule_depart = noms.getByName("colDépart").getReferredCells()
+    cellule_delai = noms.getByName("délaiCar").getReferredCells()
+
+    colonne_depart = cellule_depart.getString()
+    delai = cellule_delai.getValue()
+
+    # Vérification des paramètres
+    if not colonne_depart or delai < 0:
+        return
+
     fa = XSCRIPTCONTEXT.ctx.ServiceManager.createInstance(
-    "com.sun.star.sheet.FunctionAccess")
+        "com.sun.star.sheet.FunctionAccess"
+    )
+
     controller = doc.CurrentController
-    feuille = controller.ActiveSheet
-
-    # Temporisation entre caractères
-    delai = 0.2
-
-    # Liste des modifications
-    # (ligne, ville, date)
-
-    modifications = [
-        (16, "Gap", "17/12/2026"),
-        (17, "Embrun", "18/12/2026"),
-        (18, "Briançon", "18/12/2026"),
-        (19, "Gap", "21/12/2026"),
-        (20, "la fare", "22/12/2026")
-    ]
-
-    # Accès à la fenêtre LibreOffice
     frame = controller.Frame
     window = frame.ContainerWindow
     toolkit = window.getToolkit()
+    feuille = controller.ActiveSheet
 
-    # Traitement des événements graphiques
-    def rafraichir():
-        toolkit.processEventsToIdle()
+    # Lecture des données
+    donnees = plage_source.getDataArray()
 
-    # Saisie progressive
+    # Conversion de la colonne Excel en numéro (base 0)
+    def numero_colonne(colonne):
+        resultat = 0
+        for caractere in colonne.strip().upper():
+            if not caractere.isalpha():
+                raise ValueError("Colonne de départ invalide")
+            resultat = resultat * 26 + ord(caractere) - 64
+        return resultat - 1
+
+    try:
+        col_depart = numero_colonne(colonne_depart)
+    except ValueError:
+        return
+
+
+     # Saisie progressive
     def saisir(cellule, texte):
-
+        try:
+            texte = unicode(texte)  # Python 2
+        except NameError:
+            texte = str(texte)     # Python 3
         resultat = ""
-
         controller.select(cellule)
-
+        # Création du Dispatcher
+        oDisp = XSCRIPTCONTEXT.ctx.ServiceManager.createInstance(
+            "com.sun.star.frame.DispatchHelper" )
+        # Entrer en mode édition
+        oDisp.executeDispatch(controller.getFrame(),".uno:EnterEditMode",
+        "", 0, () )
         for caractere in texte:
-
             resultat += caractere
             cellule.setString(resultat)
-
-            # Laisser LibreOffice rafraîchir l'écran
-            rafraichir()
-
-            time.sleep(delai)
-
-        # Rafraîchissement final
-        rafraichir()
-
-    # Traitement de la liste
-    for ligne, ville, date in modifications:
-
-        # Colonne A : ville
-        cellule_a = feuille.getCellRangeByName(
-            "A" + str(ligne)
-        )
-
-        saisir(cellule_a, ville)
-
-        # Colonne B : date
-        cellule_b = feuille.getCellRangeByName(
-            "B" + str(ligne)
-        )
-
-        saisir(cellule_b, date)
-        texte = cellule_b.getString()
-        if "/" in texte:
-            try:
-                cellule_b.setValue(fa.callFunction("DATEVALUE", (texte,)))
-                cellule_b.NumberFormat = 37
-            except:
-                pass
-    controller.select(
-        feuille.getCellRangeByName("A1")
-    )
-
-    rafraichir()
+            debut = time.time()
+            while time.time() - debut < delai:
+                toolkit.reschedule()
+                time.sleep(0.01)
     
+    try: 
+        # Suspendre le calcul automatique
+        doc.enableAutomaticCalculation(False)       
+        # Traitement des lignes
+        for enregistrement in donnees:
+
+            # Première colonne : numéro de ligne cible
+            ligne = int(enregistrement[0])
+
+            if ligne <= 0:
+                continue
+
+            # Colonnes suivantes : données à écrire
+            for index, valeur in enumerate(enregistrement[1:]):
+
+                colonne = col_depart + index
+
+                cellule = feuille.getCellByPosition(
+                    colonne,
+                    ligne - 1
+                )
+
+                # Ignorer les cellules vides
+                if valeur is None or valeur == "":
+                    continue
+
+                saisir(cellule, valeur)
+                # Conversion éventuelle en nombre ou en date
+                try:
+                    float(valeur)
+                    cellule.NumberFormat = 0
+                    cellule.setValue(valeur)
+                except ValueError:
+                    pass                
+                try:
+                    if DATE_LIKE.match(valeur):
+                        date_val = fa.callFunction("DATEVALUE",(valeur,))
+                        cellule.setValue(date_val)
+                        cellule.NumberFormat = 37
+                except:
+                    pass
+    finally:
+        # Restaurer l'état initial
+        doc.enableAutomaticCalculation(calcul_auto)
+        # Recalculer une seule fois à la fin, si nécessaire
+        if calcul_auto:
+            doc.calculateAll()
+        # Position finale
+        controller.select(feuille.getCellRangeByName("A1"))
+
 g_exportedScripts = (
-    simuler_villes_dates,
     recreate_formulas,
+    simuler_saisie,
 )
