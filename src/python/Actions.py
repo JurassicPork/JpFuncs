@@ -10,7 +10,7 @@ from com.sun.star.beans import PropertyValue as pv
 # Pré-filtre : nombre/slash/nombre/slash/nombre → très probablement une date
 DATE_LIKE = re.compile(r'^\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}$')
 
-def recreate_formulas(*args):
+def recreate_array_formulas(*args):
     doc = XSCRIPTCONTEXT.getDocument()
     sheet = doc.CurrentController.ActiveSheet
     ranges = sheet.queryContentCells(16)
@@ -87,8 +87,66 @@ def set_array_formula(oRange, arrayFormula):
     finally:
         # Restauration de la sélection initiale
         oController.select(selection_old)
+        
+def convert_selection_to_array_formulas(*args):
+    """
+    Convertit chaque cellule sélectionnée (continue ou disjointe)
+    en formule matricielle indépendante via le Dispatcher (.uno:InsertMatrix),
+    équivalent à Ctrl+Shift+Enter cellule par cellule.
+    """
+    doc = XSCRIPTCONTEXT.getDocument()
+    controller = doc.getCurrentController()
+    selection = controller.getSelection()
+    # Créer DispatchHelper correctement
+    ctx = uno.getComponentContext()
+    smgr = ctx.getServiceManager()
+    dispatcher = smgr.createInstanceWithContext(
+        "com.sun.star.frame.DispatchHelper", ctx
+    )
 
-def simuler_saisie(*args):
+    cells = []
+    if selection.supportsService("com.sun.star.sheet.SheetCellRanges"):
+        for cell_range in selection:
+            for r in range(cell_range.getRows().getCount()):
+                for c in range(cell_range.getColumns().getCount()):
+                    cells.append(cell_range.getCellByPosition(c, r))
+    elif selection.supportsService("com.sun.star.sheet.SheetCellRange"):
+        for r in range(selection.getRows().getCount()):
+            for c in range(selection.getColumns().getCount()):
+                cells.append(selection.getCellByPosition(c, r))
+    else:
+        print("[Erreur] Veuillez sélectionner une ou plusieurs cellules")
+        return
+
+    converted = 0
+    skipped = 0
+
+    for cell in cells:
+        formula = cell.getFormula()
+        if not formula or not formula.startswith("="):
+            skipped += 1
+            continue
+
+        try:
+            # Sélectionner la cellule
+            controller.select(cell)
+
+            # Récupérer la formule au format local (nom de fonction local)
+            local_formula = cell.FormulaLocal
+
+            # Exécuter .uno:InsertMatrix (équivalent Ctrl+Shift+Enter)
+            props = (pv("Formula", 0, local_formula, 0),)
+            dispatcher.executeDispatch(
+                controller.Frame, ".uno:InsertMatrix", "", 0, props
+            )
+            converted += 1
+        except Exception as e:
+            print(f"[Erreur] {cell.AbsoluteName} : {e}")
+            skipped += 1
+
+    print(f"[Terminé] {converted} cellule(s) convertie(s), {skipped} ignorée(s)")
+
+def simulate_data_entry(*args):
 
     doc = XSCRIPTCONTEXT.getDocument()
     # Mémoriser l'état initial du calcul automatique
@@ -215,6 +273,7 @@ def simuler_saisie(*args):
         controller.select(feuille.getCellRangeByName("A1"))
 
 g_exportedScripts = (
-    recreate_formulas,
-    simuler_saisie,
+    recreate_array_formulas,
+    simulate_data_entry,
+    convert_selection_to_array_formulas,
 )

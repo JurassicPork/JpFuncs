@@ -37,21 +37,31 @@
 
       <node oor:name="item1" oor:op="replace">
        <prop oor:name="URL">
-        <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$recreate_formulas?language=Python&amp;location=user:uno_packages</value>
+        <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$recreate_array_formulas?language=Python&amp;location=user:uno_packages</value>
        </prop>
        <prop oor:name="Title">
-          <value xml:lang="fr">Rafraîchir les formules</value>
-          <value xml:lang="en">Refresh Formulas</value>
+          <value xml:lang="fr">Recréer les formules matricielles</value>
+          <value xml:lang="en">Recreate Array Formulas</value>
+       </prop>
+      </node>
+	  
+	   <node oor:name="item2" oor:op="replace">
+       <prop oor:name="URL">
+        <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$convert_selection_to_array_formulas?language=Python&amp;location=user:uno_packages</value>
+       </prop>
+       <prop oor:name="Title">
+          <value xml:lang="fr">Conversion cellules sélectionnées en Formules matricielles</value>
+          <value xml:lang="en">Convert selected cells to Array Formulas</value>
        </prop>
       </node>
 
-      <node oor:name="item2" oor:op="replace">
+      <node oor:name="item3" oor:op="replace">
        <prop oor:name="URL">
-        <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$simuler_saisie?language=Python&amp;location=user:uno_packages</value>
+        <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$simulate_data_entry?language=Python&amp;location=user:uno_packages</value>
        </prop>
        <prop oor:name="Title">
           <value xml:lang="fr">Simulation Saisie</value>
-          <value xml:lang="en">Simulate Keyboard input</value>
+          <value xml:lang="en">Simulate Data Entry</value>
        </prop>
       </node>
 
@@ -61,27 +71,41 @@
   </node>
 
   <node oor:name="Images">
-   <node oor:name="com.jurassic.pork.JpFuncs.img2" oor:op="replace">
+   <node oor:name="com.jurassic.pork.JpFuncs.img1" oor:op="replace">
     <prop oor:name="URL" oor:type="xs:string">
-     <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$recreate_formulas?language=Python&amp;location=user:uno_packages</value>
+     <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$recreate_array_formulas?language=Python&amp;location=user:uno_packages</value>
     </prop>
     <node oor:name="UserDefinedImages">
      <prop oor:name="ImageSmallURL">
-      <value>%origin%/images/lc_calculate.png</value>
+      <value>%origin%/images/sc_calculate.png</value>
      </prop>
      <prop oor:name="ImageBigURL">
       <value>%origin%/images/lc_calculate.png</value>
      </prop>
     </node>
    </node>
-
-   <node oor:name="com.jurassic.pork.JpFuncs.img3" oor:op="replace">
+   
+   <node oor:name="com.jurassic.pork.JpFuncs.img2" oor:op="replace">
     <prop oor:name="URL" oor:type="xs:string">
-     <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$simuler_saisie?language=Python&amp;location=user:uno_packages</value>
+     <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$convert_selection_to_array_formulas?language=Python&amp;location=user:uno_packages</value>
     </prop>
     <node oor:name="UserDefinedImages">
      <prop oor:name="ImageSmallURL">
-      <value>%origin%/images/lc_autoredactdoc.png</value>
+      <value>%origin%/images/sc_brace-pair.png</value>
+     </prop>
+     <prop oor:name="ImageBigURL">
+      <value>%origin%/images/lc_brace-pair.png</value>
+     </prop>
+    </node>
+   </node>
+
+   <node oor:name="com.jurassic.pork.JpFuncs.img3" oor:op="replace">
+    <prop oor:name="URL" oor:type="xs:string">
+     <value>vnd.sun.star.script:JpFuncs.oxt|python|Actions.py$simulate_data_entry?language=Python&amp;location=user:uno_packages</value>
+    </prop>
+    <node oor:name="UserDefinedImages">
+     <prop oor:name="ImageSmallURL">
+      <value>%origin%/images/sc_autoredactdoc.png</value>
      </prop>
      <prop oor:name="ImageBigURL">
       <value>%origin%/images/lc_autoredactdoc.png</value>
