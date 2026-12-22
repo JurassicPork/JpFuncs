@@ -163,7 +163,7 @@ def simulate_data_entry(*args):
     # Mémoriser l'état initial du calcul automatique
     calcul_auto = doc.isAutomaticCalculationEnabled()
     # Vérification de l'existence des trois plages nommées
-    noms_requis = ["plage_simu", "colDépart", "délaiCar"]
+    noms_requis = ["dataSimu", "startCol", "charDelay"]
 
     noms = doc.NamedRanges
 
@@ -172,9 +172,9 @@ def simulate_data_entry(*args):
             return
 
     # Lecture des paramètres
-    plage_source = noms.getByName("plage_simu").getReferredCells()
-    cellule_depart = noms.getByName("colDépart").getReferredCells()
-    cellule_delai = noms.getByName("délaiCar").getReferredCells()
+    plage_source = noms.getByName("dataSimu").getReferredCells()
+    cellule_depart = noms.getByName("startCol").getReferredCells()
+    cellule_delai = noms.getByName("charDelay").getReferredCells()
 
     colonne_depart = cellule_depart.getString()
     delai = cellule_delai.getValue()
@@ -201,7 +201,7 @@ def simulate_data_entry(*args):
         resultat = 0
         for caractere in colonne.strip().upper():
             if not caractere.isalpha():
-                raise ValueError("Colonne de départ invalide")
+                raise ValueError("Invalid Start Column")
             resultat = resultat * 26 + ord(caractere) - 64
         return resultat - 1
 
