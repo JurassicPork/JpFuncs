@@ -58,4 +58,7 @@ La documentation des fonctions se trouve dans le wiki [Ici](https://github.com/J
 
 La documentation des outils supplémentaires est [Ici](https://github.com/JurassicPork/JpFuncs/wiki/Outils-Complementaires-FR).
 
-Une démo (GIF animé) du classeur d'exemple est [Ici](https://github.com/JurassicPork/JpFuncs/wiki/Demo).
+Une démo (GIF animé) des fonctions dans le classeur d'exemple est [Ici](https://github.com/JurassicPork/JpFuncs/wiki/JpFuncs-Demo).
+
+Une démo  des outils complémentaires est [Ici](https://github.com/JurassicPork/JpFuncs/wiki/Additionnal-Tools-Demo).
+
