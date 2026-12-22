@@ -59,5 +59,7 @@ The functions documentation is in the wiki [Here](https://github.com/JurassicPor
 
 The Additionnal tools documentation is [Here](https://github.com/JurassicPork/JpFuncs/wiki/Additionnal-Tools).
 
-A demo (Animated gif) from the example workbook is [Here](https://github.com/JurassicPork/JpFuncs/wiki/Demo).
+A JpFuncs demo (Animated gif) from the example workbook is [Here](https://github.com/JurassicPork/JpFuncs/wiki/JpFuncs-Demo).
+
+An Additionnal Tools demo (Animated gif)  is [Here](https://github.com/JurassicPork/JpFuncs/wiki/Additionnal-Tools-Demo).
 
