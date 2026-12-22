@@ -1,8 +1,9 @@
 <h2 align="center">JpFuncs OpenOffice – LibreOffice Calc Extension </h2>
 
-JpFuncs adds matrix, text, lookup, combinatorics and expression-based calculation functions to OpenOffice - LibreOffice Calc. Functions are called from cells like standard Calc formulas.
+JpFuncs adds matrix, text, lookup, combinatorics and expression-based calculation functions to OpenOffice - LibreOffice Calc. Functions are called from cells like standard Calc formulas. Parameters are not assumed to be optional: the Python file exposes fixed-arity signatures.
 
-This documentation is based on the supplied Python implementation (JpFuncs.py). Function names and argument order follow the UNO methods and FUNCTION\_PARAMETERS tables. Parameters are not assumed to be optional: the Python file exposes fixed-arity signatures.
+The Extension provides three additional tools, accessible from the Tools toolbar in LibreOffice Calc to help you with the array formulas.
+
 
 * * *
 
@@ -22,34 +23,41 @@ This documentation is based on the supplied Python implementation (JpFuncs.py). 
 [`JPREDUCE`]  [`JPSCAN`]   [`JPMAKEARRAY`]
 
 Some functions exist in the recent versions of LibreOffice ( ex : SEQUENCE, UNIQUE ... ) but not in OpenOffice or old versions of LibreOffice.
- MAP is one of the function that doesn't exist , then there is JPMAP : 
+ PERMUTE is one of the function that doesn't exist , then there is JPPERMUTE : 
 
-🧩 Example `JPMAP`
+🧩 Example `JPPERMUTE`
 --------------
 
-Array calculation · Expressions
+Combinatorics · Arrays
 
 ### Syntax
 
-    JPMAP(array, expression)
+    JPPERMUTE(range, mode, size, repeat)
 
 ### Parameters
 
-*   **array**: Array to process.
-*   **expression**: Python expression limited to the permitted operations and functions; x is the current element.
+*   **range**: Source range or array, flattened before processing.
+*   **mode**: "C" for combinations or "P" for arrangements/permutations.
+*   **size**: Number of elements in each result.
+*   **repeat**: TRUE allows elements to repeat.
 
 ### Description
 
-Evaluates an expression for each array element and preserves the array shape. The variable x represents the current value. An evaluation error for an element produces an empty string at that position.
+Flattens the source array and excludes empty-string or None cells, then generates combinations or arrangements. mode="C" generates combinations; mode="P" generates permutations/arrangements. repeat enables repetition. size sets the length of each result.
 
 ### Example
 
-    =JPMAP(A1:C3, "x * 2")
+    =JPPERMUTE(A1:A4, "C", 2, FALSE)
 
 ### Behavior / result
 
-    Multiplie  each Cell by 2
+    combination of 2 items from not empty values.
+	
+***
 
+The functions documentation is in the wiki [Here](https://github.com/JurassicPork/JpFuncs/wiki/JpFuncs-Documentation).
 
-    Return TRUE, because isProvided value is FALSE.
+The Additionnal tools documentation is [Here](https://github.com/JurassicPork/JpFuncs/wiki/Additionnal-Tools).
+
+A demo (Animated gif) from the example workbook is [Here](https://github.com/JurassicPork/JpFuncs/wiki/Demo).
 
