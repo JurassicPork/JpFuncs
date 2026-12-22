@@ -97,6 +97,7 @@ def convert_selection_to_array_formulas(*args):
     doc = XSCRIPTCONTEXT.getDocument()
     controller = doc.getCurrentController()
     selection = controller.getSelection()
+
     # Créer DispatchHelper correctement
     ctx = uno.getComponentContext()
     smgr = ctx.getServiceManager()
@@ -106,16 +107,22 @@ def convert_selection_to_array_formulas(*args):
 
     cells = []
     if selection.supportsService("com.sun.star.sheet.SheetCellRanges"):
-        for cell_range in selection:
-            for r in range(cell_range.getRows().getCount()):
-                for c in range(cell_range.getColumns().getCount()):
+        ranges = selection.getRangeAddresses()
+        sheet = controller.getActiveSheet()
+        for addr in ranges:
+            cell_range = sheet.getCellRangeByPosition(
+                addr.StartColumn, addr.StartRow,
+                addr.EndColumn, addr.EndRow
+            )
+            for r in range(addr.EndRow - addr.StartRow + 1):
+                for c in range(addr.EndColumn - addr.StartColumn + 1):
                     cells.append(cell_range.getCellByPosition(c, r))
     elif selection.supportsService("com.sun.star.sheet.SheetCellRange"):
         for r in range(selection.getRows().getCount()):
             for c in range(selection.getColumns().getCount()):
                 cells.append(selection.getCellByPosition(c, r))
     else:
-        print("[Erreur] Veuillez sélectionner une ou plusieurs cellules")
+        print("[Error] Please select one or more cells")
         return
 
     converted = 0
@@ -132,19 +139,23 @@ def convert_selection_to_array_formulas(*args):
             controller.select(cell)
 
             # Récupérer la formule au format local (nom de fonction local)
-            local_formula = cell.FormulaLocal
+            local_formula = cell.getPropertyValue("FormulaLocal")
 
             # Exécuter .uno:InsertMatrix (équivalent Ctrl+Shift+Enter)
-            props = (pv("Formula", 0, local_formula, 0),)
+            # pv est ici l'alias de com.sun.star.beans.PropertyValue
+            prop = pv()
+            prop.Name = "Formula"
+            prop.Value = local_formula
+            props = (prop,)
             dispatcher.executeDispatch(
                 controller.Frame, ".uno:InsertMatrix", "", 0, props
             )
             converted += 1
         except Exception as e:
-            print(f"[Erreur] {cell.AbsoluteName} : {e}")
+            print("[Error] %s : %s" % (cell.AbsoluteName, e))
             skipped += 1
 
-    print(f"[Terminé] {converted} cellule(s) convertie(s), {skipped} ignorée(s)")
+    print("[Completed] %d cell(s) converted, %d skipped(s)" % (converted, skipped))
 
 def simulate_data_entry(*args):
 
