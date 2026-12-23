@@ -13,7 +13,7 @@
     <name lang="fr">Fonctions JP</name>
   </display-name>
   <icon>
-      <default xlink:href="icons/jp.svg" />
+      <default xlink:href="icons/LogoJpFuncs.png" />
   </icon>
   <publisher>
       <name xlink:href="https://github.com/JurassicPork/JpFuncs" lang="en">JpFuncs</name>
