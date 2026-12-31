@@ -331,8 +331,8 @@
                 <value xml:lang="fr">Mode de résultat</value>
               </prop>
               <prop oor:name="Description">
-                <value xml:lang="en">Select the extraction mode</value>
-                <value xml:lang="fr">Choisit le mode d’extraction</value>
+                <value xml:lang="en">0 = first res or number of Occurrence - 1 = all res by col  - 2 = all res by row </value>
+                <value xml:lang="fr">0 = premier res or numéro d'occurrence - 1 = tous les res par col  - 2 = tous les res par ligne</value>
               </prop>
             </node>
             <node oor:name="occurrence" oor:op="replace">
@@ -489,6 +489,16 @@
               <prop oor:name="Description">
                 <value xml:lang="en">Whether empty elements are ignored</value>
                 <value xml:lang="fr">Indique si les éléments vides sont ignorés</value>
+              </prop>
+            </node>
+			<node oor:name="orientation" oor:op="replace">
+              <prop oor:name="DisplayName">
+                <value xml:lang="en">Orientation</value>
+                <value xml:lang="fr">Orientation</value>
+              </prop>
+              <prop oor:name="Description">
+                <value xml:lang="en">By Row = 0 - By Column = 1</value>
+                <value xml:lang="fr">Par Ligne = 0 - Par colonne = 1</value>
               </prop>
             </node>
           </node>

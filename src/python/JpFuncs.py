@@ -467,13 +467,11 @@ def regex_extract(textvalue, pattern, return_mode=0,
             return ((to_text(value),),)
 
         elif return_mode in (1, 2):
-            result = []
+            result = [to_text(m.group(int(capture_group))) for m in matches]
 
-            for match in matches:
-                value = match.group(int(capture_group))
-                result.append((to_text(value),))
-
-            return tuple(result)
+            if return_mode == 2:
+                return (tuple(result),)          # 1 ligne × N colonnes
+            return tuple((v,) for v in result)   # N lignes × 1 colonne
 
         return (("",),)
 
@@ -505,21 +503,23 @@ def regex_replace(textvalue, pattern, replacement,
 
 
 def regex_split(textvalue, pattern, max_splits=0,
-                case_sensitive=True, ignore_empty=False):
+                case_sensitive=True, ignore_empty=False, orientation=0):
     """
     Découpe un texte selon une expression régulière.
 
     max_splits :
         0 = nombre illimité de séparations.
-
+        
+    orientation :
+        0 = résultat en ligne (1 ligne, N colonnes)
+        1 = résultat en colonne (N lignes, 1 colonne)
+        
     Retour : matrice à une ligne.
     """
     try:
         textvalue = to_text(textvalue)
         regex = _regex_compile(pattern, case_sensitive)
-
         max_splits = max(0, int(max_splits))
-
         parts = regex.split(textvalue, maxsplit=max_splits)
 
         if ignore_empty:
@@ -528,8 +528,11 @@ def regex_split(textvalue, pattern, max_splits=0,
         if not parts:
             return (("",),)
 
-        return (tuple(to_text(p) for p in parts),)
+        parts = [to_text(p) for p in parts]
 
+        if int(orientation) == 1:
+            return tuple((p,) for p in parts)   # N lignes × 1 colonne
+        return (tuple(parts),)                  # 1 ligne × N colonnes
     except Exception:
         return (("",),)
 
@@ -1727,13 +1730,14 @@ class JpFuncsImpl(unohelper.Base, XJpFuncs, XAddIn):
         )
 
     def JPREGEXSPLIT(self, textvalue, pattern, maxSplits,
-                     caseSensitive, ignoreEmpty):
+                     caseSensitive, ignoreEmpty,orientation=0):
         return regex_split(
             textvalue,
             pattern,
             int(maxSplits),
             bool(caseSensitive),
-            bool(ignoreEmpty)
+            bool(ignoreEmpty),
+            int(orientation)
         )
 
     def JPREGEXFIND(self, textvalue, pattern, occurrence,
@@ -2105,9 +2109,9 @@ class JpFuncsImpl(unohelper.Base, XJpFuncs, XAddIn):
         ),
         "JPREGEXSPLIT": (
             ["Text", "Pattern", "Max Splits", "Case Sensitive",
-             "Ignore Empty"],
+             "Ignore Empty", "Orientation"],
             ["Texte", "Expression régulière", "Nombre maximal de séparations",
-             "Sensible à la casse", "Ignorer les éléments vides"]
+             "Sensible à la casse", "Ignorer les éléments vides", "Orientation"]
         ),
         "JPREGEXFIND": (
             ["Text", "Pattern", "Occurrence", "Case Sensitive"],
