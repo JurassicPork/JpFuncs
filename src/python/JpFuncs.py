@@ -234,7 +234,6 @@ def sequence_matrix(rows, cols, start, step):
             row.append(float(val))  # toujours float
             val += step
         data.append(tuple(row))
-    print("JPSEQUENCE")
     return tuple(data)
 
 
