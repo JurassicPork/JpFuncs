@@ -1218,7 +1218,7 @@ def _lookup_match(value, candidates, match_mode=0, search_mode=1):
 
 def xlookup_matrix(lookup_value, lookup_array, return_array,
                    if_not_found="", match_mode=0, search_mode=1,
-                   all_results=False, orientation="V"):
+                   all_results=False, orientation=False):
     """
     Recherche une valeur et renvoie la ligne correspondante
     de la matrice de retour.
@@ -1253,7 +1253,7 @@ def xlookup_matrix(lookup_value, lookup_array, return_array,
     if not matched:
         return ((if_not_found,),)
 
-    if orientation == "H":
+    if orientation:
         # Une seule ligne : on aplatit toutes les lignes matchées
         flat = []
         for row in matched:
@@ -1822,7 +1822,7 @@ class JpFuncsImpl(unohelper.Base, XJpFuncs, XAddIn):
 
     def JPXLOOKUP(self, lookupValue, lookupArray, returnArray,
                   ifNotFound, matchMode, searchMode,
-                  all_results=False, orientation="V"):
+                  all_results=False, orientation=False):
         return xlookup_matrix(
             lookupValue,
             lookupArray,

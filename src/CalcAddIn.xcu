@@ -1261,8 +1261,8 @@
                 <value xml:lang="fr">Orientation du résultat</value>
               </prop>
               <prop oor:name="Description">
-                <value xml:lang="en">Result Orientation (H/V)</value>
-                <value xml:lang="fr">Orientation du résultat (H/V)</value>
+                <value xml:lang="en">Result Orientation, 0: ByColumn, 1: ByRow</value>
+                <value xml:lang="fr">Orientation du résultat, 0: Par colonne, 1: Par ligne</value>
               </prop>
             </node>
           </node>
